@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#351018">
+  <meta name="description" content="Akhil and Dr. Pooja — wedding invitation, 28 January 2027.">
+  <title>Akhil & Dr. Pooja | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="music-control" aria-label="Music controls">
+    <button id="musicToggle" class="icon-button" type="button" aria-label="Play background music">♫</button>
+    <label for="musicVolume">Volume</label>
+    <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.35">
+    <audio id="weddingMusic" loop preload="none" src="assets/audio/instrumental.mp3"></audio>
+  </div>
+
+  <main>
+    <section id="opening" class="opening">
+      <canvas id="templeCanvas" aria-label="Three-dimensional Indian temple entrance"></canvas>
+      <div class="opening-vignette"></div>
+      <div class="opening-copy">
+        <p class="eyebrow">॥ श्री गणेशाय नमः ॥</p>
+        <h1>With the Divine Blessings<br>of Lord Ganesha</h1>
+        <p class="opening-subtitle">A sacred beginning to a beautiful celebration</p>
+        <button id="openInvitation" class="gold-button" type="button">Open Wedding Invitation <span>↗</span></button>
+        <p id="webglFallback" class="fallback-note" hidden>Your browser is showing the elegant static temple view.</p>
+      </div>
+      <button id="skipOpening" class="skip-button" type="button">Skip intro ↓</button>
+    </section>
+
+    <div id="invitation" class="invitation" hidden>
+      <section class="hero section-shell">
+        <div class="ornament">✦</div>
+        <p class="eyebrow">Together with our families</p>
+        <h2>Akhil <span>&</span> Dr. Pooja</h2>
+        <p class="hero-subtitle">A Celebration of Love, Tradition & Togetherness</p>
+        <div class="couple-art" role="img" aria-label="Decorative bride and groom illustration">
+          <div class="sun-disc"></div>
+          <div class="figure groom"><span class="head"></span><span class="body"></span></div>
+          <div class="figure bride"><span class="head"></span><span class="body"></span></div>
+          <div class="lotus">❀</div>
+        </div>
+        <p class="date-line">THURSDAY <span>•</span> 28 JANUARY 2027</p>
+        <p class="invitation-line">Request the honour of your gracious presence<br>as we begin our journey together.</p>
+        <div class="countdown" aria-label="Countdown to wedding">
+          <div><strong id="days">---</strong><span>Days</span></div>
+          <div><strong id="hours">--</strong><span>Hours</span></div>
+          <div><strong id="minutes">--</strong><span>Minutes</span></div>
+          <div><strong id="seconds">--</strong><span>Seconds</span></div>
+        </div>
+      </section>
+
+      <section class="family-section section-shell">
+        <p class="eyebrow">With the blessings of</p>
+        <div class="family-grid">
+          <article><h3>Groom's Parents</h3><p>Jashvantbhai Parsottamdas Patel</p><p>Bharati ben Jashvantbhai Patel</p></article>
+          <article><h3>Bride's Parents</h3><p>Dr. Pareshbhai Chaturbhai Patel</p><p>Parul ben Pareshbhai Patel</p></article>
+        </div>
+      </section>
+
+      <section class="events-section section-shell">
+        <p class="eyebrow">The wedding celebrations</p>
+        <h2>Our Auspicious Day</h2>
+        <p class="section-date">Thursday, 28 January 2027</p>
+        <div class="venue-heading"><span>01</span><div><h3>Indraprastha, Vanoda</h3><p>Morning ceremonies & Baraat</p></div></div>
+        <div class="timeline">
+          <article><time>7:30 AM</time><div><h4>Ganesh Sthapna</h4><p>Invoking blessings for an auspicious beginning</p></div></article>
+          <article><time>9:00 AM</time><div><h4>Haldi Ceremony</h4><p>A joyful celebration with family</p></div></article>
+          <article><time>11:30 AM</time><div><h4>Lunch</h4><p>Join us for a meal and togetherness</p></div></article>
+          <article><time>3:30 PM</time><div><h4>Baraat</h4><p>The groom's celebratory procession</p></div></article>
+          <article><time>7:00 PM</time><div><h4>Groom's Departure for Wedding</h4><p>Departure from Indraprastha towards the wedding venue</p></div></article>
+        </div>
+        <div class="venue-heading second"><span>02</span><div><h3>Ridham Part Plot, Sonipur</h3><p>Wedding ceremony</p></div></div>
+        <div class="timeline single">
+          <article><time>9:00 PM</time><div><h4>Hastmelap</h4><p>The auspicious wedding muhurat</p></div></article>
+        </div>
+      </section>
+
+      <section class="venues-section section-shell">
+        <p class="eyebrow">We look forward to welcoming you</p>
+        <h2>Find Your Way</h2>
+        <div class="venue-cards">
+          <article class="venue-card">
+            <span class="venue-number">VENUE 01</span><h3>Indraprastha</h3><p>27/4, Indraprastha, Opp. Panchayat House, At-Po Vanoda, Galteshwar, Gujarat – 388235.</p>
+            <a class="outline-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=27%2F4%2C%20Indraprastha%2C%20Opp.%20Panchayat%20House%2C%20Vanoda%2C%20Galteshwar%2C%20Gujarat%20388235">Get Directions ↗</a>
+          </article>
+          <article class="venue-card">
+            <span class="venue-number">VENUE 02</span><h3>Ridham Part Plot</h3><p>Indore–Ahmedabad Highway, Near BPCL Pump, Baleviya, Sonipur, Gujarat – 388239.</p>
+            <a class="outline-button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ridham%20Part%20Plot%2C%20Indore-Ahmedabad%20Highway%2C%20Near%20BPCL%20Pump%2C%20Baleviya%2C%20Sonipur%2C%20Gujarat%20388239">Get Directions ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="rsvp-section section-shell" id="rsvp">
+        <p class="eyebrow">Your presence is our blessing</p>
+        <h2>Kindly Respond</h2>
+        <p class="section-date">Please let us know if you can join our celebration.</p>
+        <form id="rsvpForm" class="rsvp-form">
+          <label>Guest name <input name="guest_name" required maxlength="100" autocomplete="name" placeholder="Your full name"></label>
+          <label>Contact number <input name="contact_number" type="tel" maxlength="20" autocomplete="tel" placeholder="Optional"></label>
+          <label>Will you attend?
+            <select name="attendance_status" required><option value="">Please select</option><option value="attending">Joyfully attending</option><option value="not_attending">Unable to attend</option></select>
+          </label>
+          <label>Number of guests <input name="guest_count" type="number" min="1" max="20" value="1" required></label>
+          <label class="full-field">Wishes for the couple <textarea name="wishes_message" rows="3" maxlength="500" placeholder="Write a message (optional)"></textarea></label>
+          <button class="gold-button" type="submit">Send RSVP <span>↗</span></button>
+          <p id="rsvpStatus" class="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <footer class="footer section-shell">
+        <p class="eyebrow">With regards from</p>
+        <h2>Indraprastha Family</h2>
+        <p>Jayantibhai Parsottamdas Patel</p>
+        <p>Rameshbhai Parsottamdas Patel</p>
+        <p>Ashvinbhai Parsottamdas Patel</p>
+        <p>Jashvantbhai Parsottamdas Patel</p>
+        <div class="footer-rule">✦</div>
+        <h3>Akhil & Pooja</h3>
+        <p>28 January 2027</p>
+        <p class="closing-line">YOUR PRESENCE IS OUR GREATEST BLESSING</p>
+        <button id="shareWhatsApp" class="outline-button" type="button">Share Invitation on WhatsApp ↗</button>
+      </footer>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
