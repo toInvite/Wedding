@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akhil &amp; Pooja (#KhilJa) — Wedding Invitation | 28 January 2027</title>
-    <meta name="description" content="With the divine blessings of Lord Ganesha and our beloved family deities, we cordially invite you to the wedding celebrations of Akhil & Pooja (#KhilJa) on Thursday, 28 January 2027.">
+    <title>Akhil &amp; Pooja — Wedding Invitation | 28 January 2027</title>
+    <meta name="description" content="With the divine blessings of Lord Ganesha and our beloved family deities, we cordially invite you to the wedding celebrations of Akhil & Pooja on Thursday, 28 January 2027.">
 
-    <!-- Google Fonts: Noto Serif Gujarati, Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
+    <!-- Google Fonts: Gujarati, Devanagari (Hindi), Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,19 +20,19 @@
                     colors: {
                         crimson: {
                             DEFAULT: '#4E0D18',
-                            dark: '#2F060D',
-                            light: '#6B1423',
-                            soft: '#7E1B2C',
+                            velvet: '#3A0610',
+                            dark: '#28040B',
+                            light: '#6D1424',
                         },
                         gold: {
                             DEFAULT: '#D4AF37',
-                            light: '#EED278',
-                            pale: '#F8EBC0',
-                            dark: '#967416',
+                            light: '#F0D683',
+                            pale: '#FAF0CA',
+                            dark: '#947114',
                         },
                         ivory: {
                             DEFAULT: '#FAF5EC',
-                            warm: '#F2E9D8',
+                            warm: '#F2E8D5',
                             card: '#FFFDF8',
                         },
                         ink: '#290C12',
@@ -41,6 +41,7 @@
                         editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
                         script: ['"Great Vibes"', 'cursive'],
                         gujarati: ['"Noto Serif Gujarati"', 'serif'],
+                        hindi: ['"Noto Serif Devanagari"', 'serif'],
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     }
                 }
@@ -64,36 +65,45 @@
             overflow-x: hidden;
         }
 
-        /* Dedicated Royal Crimson & Antique Gold Silk Backdrop */
+        /* Silk & Velvet Textures */
         .royal-crimson-bg {
             background-color: #4E0D18;
             background-image:
-                radial-gradient(circle at 50% 18%, rgba(238, 210, 120, 0.16), transparent 60%),
-                radial-gradient(rgba(238, 210, 120, 0.14) 1px, transparent 1px),
+                radial-gradient(circle at 50% 18%, rgba(240, 214, 131, 0.16), transparent 62%),
+                radial-gradient(rgba(240, 214, 131, 0.14) 1px, transparent 1px),
                 radial-gradient(rgba(212, 175, 55, 0.08) 1px, #4E0D18 1px);
             background-size: 100% 100%, 44px 44px, 22px 22px;
             background-position: 0 0, 0 0, 11px 11px;
         }
 
-        .ivory-silk-bg {
-            background-color: #FAF5EC;
-            background-image:
-                radial-gradient(rgba(212, 175, 55, 0.13) 1px, transparent 1px);
-            background-size: 30px 30px;
+        .velvet-curtain-left {
+            background: linear-gradient(105deg, #28040B 0%, #3A0610 55%, #4E0D18 92%, #3A0610 100%);
+            box-shadow: inset -18px 0 36px rgba(0, 0, 0, 0.55);
         }
 
-        /* Gold Foil Typography */
+        .velvet-curtain-right {
+            background: linear-gradient(255deg, #28040B 0%, #3A0610 55%, #4E0D18 92%, #3A0610 100%);
+            box-shadow: inset 18px 0 36px rgba(0, 0, 0, 0.55);
+        }
+
+        .ivory-silk-bg {
+            background-color: #FAF5EC;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Gold Foil Text Effect */
         .gold-foil {
-            background: linear-gradient(125deg, #F8EBC0 0%, #EED278 35%, #D4AF37 68%, #F8EBC0 100%);
+            background: linear-gradient(125deg, #FAF0CA 0%, #F0D683 34%, #D4AF37 68%, #FAF0CA 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Ornate Card & Arch Frames */
+        /* Ornate Card & Jharokha Arch Masks */
         .royal-card {
             background: #FFFDF8;
             border: 1px solid rgba(212, 175, 55, 0.45);
-            box-shadow: 0 16px 40px -14px rgba(47, 6, 13, 0.12), inset 0 0 0 1px rgba(255, 253, 248, 0.8);
+            box-shadow: 0 18px 42px -14px rgba(40, 4, 11, 0.12), inset 0 0 0 1px rgba(255, 253, 248, 0.85);
         }
 
         .arch-mask {
@@ -103,131 +113,156 @@
             border-bottom-right-radius: 28px;
         }
 
-        /* Top Scroll Progress Bar */
+        /* Top Scroll Progress Indicator */
         #scroll-progress-bar {
             transform: scaleX(var(--scroll-progress));
             transform-origin: left center;
-            transition: transform 0.08s linear;
+            will-change: transform;
         }
 
-        /* Scroll-Linked Editorial Typography Shifts */
+        /* Scroll-Linked Typography Tracking */
         .scroll-tracking {
-            letter-spacing: calc(0.06em + var(--scroll-progress) * 0.14em);
-            transition: letter-spacing 0.15s ease-out;
+            letter-spacing: calc(0.05em + var(--scroll-progress) * 0.12em);
+            transition: letter-spacing 0.16s ease-out;
         }
 
-        /* Line / Block Scroll Reveal */
-        .editorial-reveal {
+        /* Fail-Safe Scroll Reveal (Never permanently hidden) */
+        [data-reveal] {
             opacity: 0;
-            transform: translateY(28px) scale(0.985);
-            transition: opacity 0.9s cubic-bezier(0.19, 1, 0.22, 1), transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+            transform: translate3d(0, 26px, 0) scale(0.985);
+            transition: opacity 0.85s cubic-bezier(0.19, 1, 0.22, 1), transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+            will-change: opacity, transform;
         }
-        .editorial-reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+        [data-reveal].is-visible {
+            opacity: 1 !important;
+            transform: translate3d(0, 0, 0) scale(1) !important;
         }
 
-        /* Gentle Ken Burns Motion for Portraits */
+        /* Gentle Ken Burns Portrait Motion */
         @keyframes portraitDrift {
             0% { transform: scale(1) translate3d(0, 0, 0); }
-            50% { transform: scale(1.065) translate3d(0, -1.5%, 0); }
+            50% { transform: scale(1.06) translate3d(0, -1.5%, 0); }
             100% { transform: scale(1) translate3d(0, 0, 0); }
         }
         .portrait-motion {
-            animation: portraitDrift 19s ease-in-out infinite;
+            animation: portraitDrift 18s ease-in-out infinite;
+            will-change: transform;
         }
 
-        /* Mandala Rotation & SVG Stroke Draw */
+        /* Opening Curtain & Calligraphy Keyframes */
         @keyframes mandalaSpin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
         .mandala-spin {
-            animation: mandalaSpin 75s linear infinite;
+            animation: mandalaSpin 65s linear infinite;
+            will-change: transform;
         }
 
-        @keyframes strokeDraw {
-            0% { stroke-dashoffset: 620; opacity: 0.25; }
-            50% { stroke-dashoffset: 180; opacity: 0.95; }
-            100% { stroke-dashoffset: 0; opacity: 0.85; }
+        @keyframes mandalaSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
         }
-        .arch-stroke-anim {
-            stroke-dasharray: 620;
-            stroke-dashoffset: 620;
-            animation: strokeDraw 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .mandala-spin-reverse {
+            animation: mandalaSpinReverse 48s linear infinite;
+            will-change: transform;
         }
 
-        /* Preloader Name Glide & Transformation into #KhilJa */
+        @keyframes svgDraw {
+            0% { stroke-dashoffset: 720; opacity: 0.2; }
+            60% { stroke-dashoffset: 120; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.95; }
+        }
+        .svg-draw-path {
+            stroke-dasharray: 720;
+            stroke-dashoffset: 720;
+            animation: svgDraw 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
         @keyframes akhilGlide {
-            0% { opacity: 0; transform: translateX(-44px) scale(0.94); }
-            38% { opacity: 1; transform: translateX(0px) scale(1); }
-            72% { opacity: 1; transform: translateX(10px) scale(0.96); }
-            100% { opacity: 0; transform: translateX(28px) scale(0.82); }
+            0% { opacity: 0; transform: translate3d(-48px, 0, 0) scale(0.92); }
+            34% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            66% { opacity: 1; transform: translate3d(12px, 0, 0) scale(0.95); }
+            100% { opacity: 0; transform: translate3d(34px, 0, 0) scale(0.75); }
         }
 
         @keyframes poojaGlide {
-            0% { opacity: 0; transform: translateX(44px) scale(0.94); }
-            38% { opacity: 1; transform: translateX(0px) scale(1); }
-            72% { opacity: 1; transform: translateX(-10px) scale(0.96); }
-            100% { opacity: 0; transform: translateX(-28px) scale(0.82); }
+            0% { opacity: 0; transform: translate3d(48px, 0, 0) scale(0.92); }
+            34% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            66% { opacity: 1; transform: translate3d(-12px, 0, 0) scale(0.95); }
+            100% { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.75); }
         }
 
-        @keyframes bridgePulse {
-            0%, 20% { opacity: 0; transform: scale(0.5); }
-            45%, 70% { opacity: 1; transform: scale(1.15); }
-            100% { opacity: 0; transform: scale(0.6); }
+        @keyframes sparkPlus {
+            0%, 16% { opacity: 0; transform: scale(0.3) rotate(-45deg); }
+            42%, 64% { opacity: 1; transform: scale(1.2) rotate(0deg); filter: drop-shadow(0 0 12px rgba(240, 214, 131, 0.95)); }
+            100% { opacity: 0; transform: scale(0.4) rotate(45deg); }
         }
 
-        @keyframes khiljaTransform {
-            0%, 62% {
+        @keyframes khiljaCrestReveal {
+            0%, 56% {
                 opacity: 0;
-                transform: translateY(14px) scale(0.86);
-                letter-spacing: 0.04em;
+                transform: translate3d(0, 14px, 0) scale(0.84);
             }
-            82% {
+            76% {
                 opacity: 1;
-                transform: translateY(0px) scale(1.05);
-                letter-spacing: 0.12em;
+                transform: translate3d(0, 0, 0) scale(1.06);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0px) scale(1);
-                letter-spacing: 0.09em;
+                transform: translate3d(0, 0, 0) scale(1);
             }
         }
 
-        @keyframes diyaGlow {
-            0%, 100% { filter: drop-shadow(0 0 6px rgba(238, 210, 120, 0.45)); transform: scale(1); }
-            50% { filter: drop-shadow(0 0 16px rgba(238, 210, 120, 0.9)); transform: scale(1.06); }
-        }
-
-        @keyframes toranSway {
-            0%, 100% { transform: rotate(-1.5deg); }
-            50% { transform: rotate(1.5deg); }
-        }
-
         .anim-akhil {
-            animation: akhilGlide 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: akhilGlide 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
         }
         .anim-pooja {
-            animation: poojaGlide 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: poojaGlide 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
         }
-        .anim-bridge {
-            animation: bridgePulse 3.6s ease-in-out forwards;
+        .anim-plus {
+            animation: sparkPlus 3.2s ease-in-out forwards;
+            will-change: transform, opacity;
         }
         .anim-khilja {
-            animation: khiljaTransform 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .diya-flame-anim {
-            animation: diyaGlow 2.4s ease-in-out infinite;
-            transform-origin: center bottom;
-        }
-        .toran-sway {
-            animation: toranSway 4.2s ease-in-out infinite;
-            transform-origin: top center;
+            animation: khiljaCrestReveal 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
         }
 
-        /* Subtle Shimmer on Photo Cards */
+        /* Curtain Parting State */
+        #opening-curtain {
+            transition: opacity 0.6s ease 0.75s;
+        }
+        #opening-curtain .curtain-panel-left {
+            transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+            will-change: transform;
+        }
+        #opening-curtain .curtain-panel-right {
+            transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+            will-change: transform;
+        }
+        #opening-curtain .curtain-centerpiece {
+            transition: opacity 0.55s ease, transform 0.65s ease;
+            will-change: transform, opacity;
+        }
+        #opening-curtain.curtains-parting .curtain-panel-left {
+            transform: translate3d(-102%, 0, 0);
+        }
+        #opening-curtain.curtains-parting .curtain-panel-right {
+            transform: translate3d(102%, 0, 0);
+        }
+        #opening-curtain.curtains-parting .curtain-centerpiece {
+            opacity: 0;
+            transform: scale(0.94);
+        }
+        #opening-curtain.curtains-parting {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Photo Shimmer Hover */
         .shimmer-card {
             position: relative;
             overflow: hidden;
@@ -239,7 +274,7 @@
             left: -130%;
             width: 55%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(248, 235, 192, 0.25), transparent);
+            background: linear-gradient(90deg, transparent, rgba(250, 240, 202, 0.28), transparent);
             transform: skewX(-22deg);
             transition: left 0.95s ease;
             pointer-events: none;
@@ -248,79 +283,91 @@
             left: 145%;
         }
 
-        /* Music Equalizer Bars */
-        @keyframes eqBar {
-            0%, 100% { height: 6px; }
-            50% { height: 18px; }
+        /* Music Equalizer Animation */
+        @keyframes eqPulse {
+            0%, 100% { height: 5px; }
+            50% { height: 17px; }
         }
-        .eq-bar-1 { animation: eqBar 0.9s ease-in-out infinite; }
-        .eq-bar-2 { animation: eqBar 0.65s ease-in-out 0.15s infinite; }
-        .eq-bar-3 { animation: eqBar 1.05s ease-in-out 0.3s infinite; }
+        .eq-bar-1 { animation: eqPulse 0.85s ease-in-out infinite; }
+        .eq-bar-2 { animation: eqPulse 0.62s ease-in-out 0.15s infinite; }
+        .eq-bar-3 { animation: eqPulse 0.98s ease-in-out 0.28s infinite; }
         .music-paused .eq-bar {
             animation: none;
             height: 5px;
-    <!-- ROYAL PRE-LOADER (#KhilJa Animation — Auto-Transitions onto Invitation) -->
-    <div id="royal-preloader" class="fixed inset-0 z-50 royal-crimson-bg flex flex-col items-center justify-center px-4 py-8 transition-all duration-1000 ease-in-out overflow-hidden">
-        <!-- Top Ceremonial Toran / Garland Accent -->
-        <div class="pointer-events-none fixed top-0 inset-x-0 flex justify-center opacity-45 toran-sway">
-            <svg class="w-full max-w-2xl h-16 text-gold-light" viewBox="0 0 600 70" fill="none" stroke="currentColor">
-                <path d="M0 8 Q150 48 300 18 Q450 48 600 8" stroke-width="1.2"/>
-                <circle cx="90" cy="24" r="5" fill="currentColor" opacity="0.65"/>
-                <circle cx="150" cy="31" r="6.5" fill="currentColor" opacity="0.8"/>
-                <circle cx="210" cy="28" r="5" fill="currentColor" opacity="0.65"/>
-                <circle cx="300" cy="18" r="7.5" fill="currentColor" opacity="0.9"/>
-                <circle cx="390" cy="28" r="5" fill="currentColor" opacity="0.65"/>
-                <circle cx="450" cy="31" r="6.5" fill="currentColor" opacity="0.8"/>
-                <circle cx="510" cy="24" r="5" fill="currentColor" opacity="0.65"/>
-            </svg>
-        </div>
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-gold-pale">
 
-        <!-- Rotating Gold Mandala -->
-        <div class="pointer-events-none fixed inset-0 flex items-center justify-center opacity-20">
-            <svg class="w-[380px] h-[380px] sm:w-[600px] sm:h-[600px] text-gold-light mandala-spin" viewBox="0 0 200 200" fill="none" stroke="currentColor">
-                <circle cx="100" cy="100" r="95" stroke-width="0.7" stroke-dasharray="3 3"/>
-                <circle cx="100" cy="100" r="80" stroke-width="0.9"/>
-                <circle cx="100" cy="100" r="63" stroke-width="0.6" stroke-dasharray="2 3"/>
-                <circle cx="100" cy="100" r="45" stroke-width="0.9"/>
-                <path d="M100 5 L106 32 L100 54 L94 32 Z M100 195 L106 168 L100 146 L94 168 Z M5 100 L32 106 L54 100 L32 94 Z M195 100 L168 106 L146 100 L168 94 Z" stroke-width="0.7"/>
-                <path d="M33.5 33.5 L55 48 L66.5 66.5 L48 55 Z M166.5 166.5 L145 152 L133.5 133.5 L152 145 Z M166.5 33.5 L152 55 L133.5 66.5 L145 48 Z M33.5 166.5 L48 145 L66.5 133.5 L55 152 Z" stroke-width="0.7"/>
-            </svg>
-        </div>
+    <!-- Top Golden Scroll Progress Line -->
+    <div class="fixed top-0 inset-x-0 h-[3px] z-50 bg-crimson-dark/30 pointer-events-none">
+        <div id="scroll-progress-bar" class="h-full w-full bg-gradient-to-r from-gold-dark via-gold-light to-gold"></div>
+    </div>
 
-        <div class="relative z-10 text-center max-w-xl mx-auto">
-            <!-- Auspicious Diya Motif -->
-            <div class="flex justify-center mb-2">
-                <svg class="w-10 h-10 text-gold-light diya-flame-anim" viewBox="0 0 48 48" fill="none" stroke="currentColor">
-                    <path d="M24 5 C28 11 28 16 24 20 C20 16 20 11 24 5 Z" fill="currentColor" stroke="none"/>
-                    <path d="M10 26 Q24 34 38 26 Q35 37 24 38 Q13 37 10 26 Z" stroke-width="1.6" fill="currentColor" fill-opacity="0.2"/>
-                    <path d="M18 38 L30 38" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- =====================================================================
+         1. FAIL-SAFE ROYAL OPENING CURTAIN (#KhilJa Exclusive Reveal)
+    ===================================================================== -->
+    <div id="opening-curtain" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden" aria-label="Wedding Invitation Opening Animation">
+        <!-- Left & Right Velvet Curtain Panels -->
+        <div class="curtain-panel-left velvet-curtain-left fixed inset-y-0 left-0 w-1/2 border-r border-gold/45"></div>
+        <div class="curtain-panel-right velvet-curtain-right fixed inset-y-0 right-0 w-1/2 border-l border-gold/45"></div>
+
+        <!-- Centerpiece Mandala, Ganesha/Lotus Line Art & #KhilJa Morph -->
+        <div class="curtain-centerpiece relative z-10 w-full max-w-lg px-5 text-center flex flex-col items-center">
+            <!-- Rotating Double Gold Mandala -->
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-25">
+                <svg class="w-[340px] h-[340px] sm:w-[500px] sm:h-[500px] text-gold-light mandala-spin" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+                    <circle cx="100" cy="100" r="95" stroke-width="0.7" stroke-dasharray="3 3"/>
+                    <circle cx="100" cy="100" r="80" stroke-width="0.9"/>
+                    <circle cx="100" cy="100" r="64" stroke-width="0.6" stroke-dasharray="2 3"/>
+                    <path d="M100 5 L106 32 L100 54 L94 32 Z M100 195 L106 168 L100 146 L94 168 Z M5 100 L32 106 L54 100 L32 94 Z M195 100 L168 106 L146 100 L168 94 Z" stroke-width="0.7"/>
+                    <path d="M33.5 33.5 L55 48 L66.5 66.5 L48 55 Z M166.5 166.5 L145 152 L133.5 133.5 L152 145 Z M166.5 33.5 L152 55 L133.5 66.5 L145 48 Z M33.5 166.5 L48 145 L66.5 133.5 L55 152 Z" stroke-width="0.7"/>
+                </svg>
+                <svg class="absolute w-[240px] h-[240px] sm:w-[350px] sm:h-[350px] text-gold mandala-spin-reverse" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+                    <circle cx="100" cy="100" r="88" stroke-width="0.6" stroke-dasharray="6 4"/>
+                    <circle cx="100" cy="100" r="52" stroke-width="0.8"/>
                 </svg>
             </div>
 
-            <!-- Sacred Gujarati Invocation -->
-            <p class="font-gujarati text-gold-light text-sm sm:text-base tracking-wide mb-5">
+            <!-- Animated SVG Ganesha & Sacred Lotus Line Drawing -->
+            <div class="relative z-10 mb-2">
+                <svg class="w-16 h-16 sm:w-20 sm:h-20 text-gold-light mx-auto" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Sacred Tilak & Crown -->
+                    <path class="svg-draw-path" d="M50 10 C45 18 45 24 50 28 C55 24 55 18 50 10 Z" stroke-width="1.8"/>
+                    <path class="svg-draw-path" d="M36 28 Q50 21 64 28" stroke-width="1.6"/>
+                    <!-- Stylized Ganesha Trunk & Ears -->
+                    <path class="svg-draw-path" d="M34 36 C20 34 18 52 32 54" stroke-width="1.8"/>
+                    <path class="svg-draw-path" d="M66 36 C80 34 82 52 68 54" stroke-width="1.8"/>
+                    <path class="svg-draw-path" d="M40 34 Q50 30 60 34 C60 46 50 50 50 60 C50 68 58 70 62 64" stroke-width="2.1"/>
+                    <!-- Lotus Base Petals -->
+                    <path class="svg-draw-path" d="M24 78 Q50 68 76 78 Q62 88 50 88 Q38 88 24 78 Z" stroke-width="1.6"/>
+                    <path class="svg-draw-path" d="M36 82 Q50 74 64 82" stroke-width="1.3"/>
+                </svg>
+            </div>
+
+            <!-- Gujarati Invocation -->
+            <p class="relative z-10 font-gujarati text-gold-light text-sm sm:text-base tracking-wide mb-4">
                 ॥ શ્રી ગણેશાય નમઃ ॥
             </p>
 
-            <!-- Animated Gold Arch Frame around Akhil + Pooja -> #KhilJa (Shown Once During Load) -->
-            <div class="relative mx-auto w-72 sm:w-96 pt-8 pb-6 px-4">
+            <!-- Ornate Golden Crest Stage for Akhil + Pooja -> #KhilJa -->
+            <div class="relative z-10 w-72 sm:w-96 pt-7 pb-6 px-4">
                 <svg class="pointer-events-none absolute inset-0 w-full h-full text-gold-light" viewBox="0 0 360 220" fill="none" stroke="currentColor" preserveAspectRatio="none">
-                    <path class="arch-stroke-anim" d="M24 212 L24 105 C24 44 94 12 180 12 C266 12 336 44 336 105 L336 212" stroke-width="1.6"/>
-                    <path class="arch-stroke-anim" d="M34 212 L34 108 C34 54 98 24 180 24 C262 24 326 54 326 108 L326 212" stroke-width="0.7" stroke-dasharray="4 4"/>
+                    <path class="svg-draw-path" d="M24 212 L24 105 C24 44 94 12 180 12 C266 12 336 44 336 105 L336 212" stroke-width="1.7"/>
+                    <path class="svg-draw-path" d="M34 212 L34 108 C34 54 98 24 180 24 C262 24 326 54 326 108 L326 212" stroke-width="0.75" stroke-dasharray="4 4"/>
                 </svg>
 
-                <!-- Merging Names & #KhilJa Stage -->
                 <div class="relative h-28 sm:h-32 flex items-center justify-center">
-                    <!-- Akhil + Pooja Gliding Together -->
+                    <!-- Gliding Calligraphy Names -->
                     <div class="absolute inset-0 flex items-center justify-center gap-3 sm:gap-5">
                         <span class="font-script text-4xl sm:text-6xl text-gold-pale anim-akhil">Akhil</span>
-                        <span class="font-editorial italic text-xl sm:text-2xl text-gold anim-bridge">+</span>
+                        <span class="font-editorial italic text-2xl sm:text-3xl text-gold-light anim-plus">+</span>
                         <span class="font-script text-4xl sm:text-6xl text-gold-pale anim-pooja">Pooja</span>
                     </div>
 
-                    <!-- Transformed Hashtag #KhilJa -->
+                    <!-- Exclusive #KhilJa Crest Reveal -->
                     <div class="absolute inset-0 flex flex-col items-center justify-center anim-khilja">
-                        <span class="font-editorial text-4xl sm:text-5xl font-bold gold-foil">
+                        <span class="font-editorial text-4xl sm:text-5xl font-bold tracking-[0.1em] gold-foil">
                             #KhilJa
                         </span>
                         <span class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-gold-pale/90 mt-1">
@@ -330,24 +377,22 @@
                 </div>
             </div>
 
-            <!-- Ornamental Divider -->
-            <div class="mt-2 flex items-center justify-center gap-3">
-                <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold"></span>
-                <span class="w-2 h-2 rotate-45 bg-gold-light"></span>
-                <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold"></span>
-            </div>
-
-            <p class="font-editorial italic text-gold-pale text-base sm:text-lg mt-3">
+            <p class="relative z-10 font-editorial italic text-gold-pale text-base sm:text-lg mt-2">
                 Thursday, 28 January 2027
             </p>
+
+            <!-- Subtle Tap-to-Open / Skip Control -->
+            <button type="button" onclick="partOpeningCurtains(true)" class="relative z-10 mt-6 px-4 py-1.5 rounded-full border border-gold/45 bg-crimson-dark/60 text-[11px] uppercase tracking-[0.22em] text-gold-pale/85 hover:text-gold-light hover:border-gold transition-colors">
+                Tap to Enter
+            </button>
         </div>
     </div>
 
-    <!-- Ambient Shimmer Canvas -->
-    <canvas id="shimmer-canvas" class="pointer-events-none fixed inset-0 z-30 w-full h-full"></canvas>
+    <!-- Ambient Golden Sparkles & Marigold Petals Canvas -->
+    <canvas id="ambient-canvas" class="pointer-events-none fixed inset-0 z-30 w-full h-full"></canvas>
 
-    <!-- Floating Ambient Wedding Music Button -->
-    <button id="music-toggle-btn" type="button" onclick="toggleWeddingMusic()" aria-label="Toggle Ambient Wedding Music" class="fixed bottom-5 right-5 z-40 music-paused inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-crimson-dark/95 text-gold-light border border-gold/70 shadow-2xl hover:bg-crimson transition-all backdrop-blur-md">
+    <!-- Floating Golden Music Toggle Button -->
+    <button id="music-toggle-btn" type="button" onclick="toggleWeddingMusic()" aria-label="Toggle Background Classical Music" class="fixed bottom-5 right-5 z-40 music-paused inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-crimson-dark/95 text-gold-light border border-gold/75 shadow-2xl hover:bg-crimson transition-all backdrop-blur-md">
         <span class="flex items-end gap-[2.5px] h-4 w-4 justify-center" aria-hidden="true">
             <span class="eq-bar eq-bar-1 w-[3px] rounded-full bg-gold-light"></span>
             <span class="eq-bar eq-bar-2 w-[3px] rounded-full bg-gold-pale"></span>
@@ -362,35 +407,35 @@
             <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
-            <span id="toast-message">Copied</span>
+            <span id="toast-message">Address copied</span>
         </div>
     </div>
 
-    <!-- CEREMONY MEANING MODAL (Hindi & English) -->
-    <div id="ceremony-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-ceremony-title">
-        <div class="royal-card max-w-lg w-full rounded-2xl overflow-hidden shadow-2xl border-2 border-gold/70">
+    <!-- BILINGUAL CEREMONY MEANING MODAL (Hindi & English) -->
+    <div id="ceremony-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-ceremony-title">
+        <div class="royal-card max-w-lg w-full rounded-2xl overflow-hidden shadow-2xl border-2 border-gold/75">
             <div class="royal-crimson-bg px-6 py-4 flex items-center justify-between border-b border-gold/50">
                 <div>
                     <span id="modal-ceremony-time" class="text-[11px] uppercase tracking-[0.2em] text-gold-light font-semibold block"></span>
                     <h3 id="modal-ceremony-title" class="font-editorial text-2xl sm:text-3xl font-bold text-gold-pale"></h3>
                 </div>
-                <button type="button" onclick="closeCeremonyModal()" aria-label="Close ceremony meaning" class="w-9 h-9 rounded-full bg-crimson-dark/80 border border-gold/50 text-gold-light flex items-center justify-center hover:bg-gold hover:text-crimson-dark transition-colors">
+                <button type="button" onclick="closeCeremonyModal()" aria-label="Close ritual meaning" class="w-9 h-9 rounded-full bg-crimson-dark/85 border border-gold/55 text-gold-light flex items-center justify-center hover:bg-gold hover:text-crimson-dark transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
 
             <div class="p-6 sm:p-7 space-y-5 bg-ivory-card">
-                <!-- Hindi Meaning -->
-                <div class="p-4 rounded-xl bg-ivory-warm/90 border border-gold/40">
+                <!-- Hindi Significance -->
+                <div class="p-4 rounded-xl bg-ivory-warm/95 border border-gold/45">
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold-dark">हिंदी अर्थ (Hindi Meaning)</span>
-                        <span class="font-gujarati text-xs text-crimson font-semibold">परंपरा</span>
+                        <span class="font-hindi text-xs text-crimson font-semibold">विवाह संस्कार</span>
                     </div>
-                    <p id="modal-hindi-meaning" class="font-gujarati text-sm sm:text-base text-ink leading-relaxed"></p>
+                    <p id="modal-hindi-meaning" class="font-hindi text-sm sm:text-base text-ink leading-relaxed"></p>
                 </div>
 
-                <!-- English Meaning -->
-                <div class="p-4 rounded-xl bg-ivory/80 border border-gold/35">
+                <!-- English Significance -->
+                <div class="p-4 rounded-xl bg-ivory/85 border border-gold/40">
                     <span class="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold-dark block mb-1.5">English Meaning &amp; Significance</span>
                     <p id="modal-english-meaning" class="font-editorial text-lg sm:text-xl text-ink leading-relaxed"></p>
                 </div>
@@ -404,12 +449,12 @@
         </div>
     </div>
 
-    <!-- Navigation Header -->
+    <!-- Sticky Navigation Bar -->
     <nav class="sticky top-0 z-40 bg-crimson-dark/95 backdrop-blur-md border-b border-gold/40 text-ivory shadow-lg">
-        <div class="max-w-6xl mx-auto px-3 sm:px-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between h-14 sm:h-16">
                 <a href="#top" class="flex items-center gap-2">
-                    <span class="font-editorial text-lg sm:text-2xl font-bold tracking-wider text-gold-light">Akhil &amp; Pooja</span>
+                    <span class="font-editorial text-xl sm:text-2xl font-bold tracking-wider text-gold-light">Akhil &amp; Pooja</span>
                 </a>
 
                 <div class="hidden md:flex items-center gap-7 text-xs sm:text-sm font-medium tracking-wide text-gold-pale/90">
@@ -427,7 +472,9 @@
         </div>
     </nav>
 
-    <!-- 1. HERO SECTION -->
+    <!-- =====================================================================
+         2. HERO SECTION
+    ===================================================================== -->
     <header id="top" class="relative royal-crimson-bg text-ivory pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 overflow-hidden border-b-4 border-gold">
         <!-- Decorative Background Mandala -->
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-10">
@@ -440,8 +487,8 @@
             </svg>
         </div>
 
-        <div class="max-w-5xl mx-auto relative z-10 text-center">
-            <!-- Sacred Invocations in Noto Serif Gujarati -->
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <!-- Sacred Invocations in Gujarati -->
             <div class="font-gujarati text-gold-light text-sm sm:text-base md:text-lg tracking-wide flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mb-5">
                 <span>॥ શ્રી ગણેશાય નમઃ ॥</span>
                 <span class="text-gold/60 hidden sm:inline">|</span>
@@ -450,7 +497,12 @@
                 <span>॥ જય શ્રી અંબે માં ॥</span>
             </div>
 
-            <!-- Main Couple Display with Scroll-Linked Tracking -->
+            <!-- Invitation Line -->
+            <p class="font-editorial text-lg sm:text-xl md:text-2xl text-gold-pale/95 max-w-2xl mx-auto leading-relaxed mb-4">
+                With the divine blessings of Lord Ganesha, our beloved family deities, and our elders, we cordially invite you and your family to grace the auspicious wedding celebrations of
+            </p>
+
+            <!-- Couple Names -->
             <h1 class="font-editorial text-5xl sm:text-7xl md:text-8xl font-bold gold-foil scroll-tracking leading-none py-2">
                 Akhil <span class="font-script font-normal text-4xl sm:text-6xl md:text-7xl text-gold-light mx-1">&amp;</span> Pooja
             </h1>
@@ -460,7 +512,7 @@
                 A Celebration of Love, Tradition &amp; Togetherness
             </p>
 
-            <!-- Hero Couple Portrait (image/couple.jpeg) -->
+            <!-- Hero Couple Portrait Frame (image/couple.jpeg with Royal Arch SVG Fallback) -->
             <div class="max-w-xs sm:max-w-sm mx-auto mb-8">
                 <div class="p-2 rounded-t-[999px] rounded-b-[28px] bg-gradient-to-b from-gold-light via-gold to-gold-dark shadow-2xl">
                     <div class="relative aspect-[4/5] w-full arch-mask overflow-hidden bg-crimson-dark shimmer-card group">
@@ -468,16 +520,16 @@
                             src="image/couple.jpeg"
                             alt="Akhil and Pooja"
                             class="w-full h-full object-cover portrait-motion transition-transform duration-700 group-hover:scale-105"
-                            onerror="handleImageFallback(this, 'image/couple.jpeg', 'Akhil & Pooja')"
+                            onerror="handleRoyalPortraitFallback(this, 'image/couple.jpeg', 'Akhil & Pooja')"
                         >
-                        <div class="pointer-events-none absolute inset-2 arch-mask border border-gold-pale/40"></div>
+                        <div class="pointer-events-none absolute inset-2 arch-mask border border-gold-pale/45"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Date Pill -->
-            <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-crimson-dark/85 border border-gold/55 rounded-full px-5 py-2.5 text-xs sm:text-sm text-gold-pale shadow-md mb-8">
-                <span class="font-semibold text-gold-light">Thursday, 28 January 2027</span>
+            <!-- Wedding Date Badge (No combined city names) -->
+            <div class="inline-flex items-center justify-center bg-crimson-dark/85 border border-gold/60 rounded-full px-6 py-2.5 text-sm sm:text-base text-gold-pale shadow-md mb-8">
+                <span class="font-semibold tracking-wide text-gold-light">Thursday, 28 January 2027</span>
             </div>
 
             <!-- Live Countdown Timer -->
@@ -503,63 +555,51 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
+            <!-- Navigation Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
                 <a href="#schedule" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-gold to-gold-light text-crimson-dark font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-lg hover:brightness-105 transition-all">
                     View Celebrations
                 </a>
-                <a href="#venues" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-crimson-dark/80 border border-gold/60 text-gold-pale font-medium text-xs sm:text-sm uppercase tracking-[0.16em] hover:bg-crimson-dark transition-all">
-                    Venues &amp; Routes
+                <a href="#venues" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-crimson-dark/85 border border-gold/60 text-gold-pale font-medium text-xs sm:text-sm uppercase tracking-[0.16em] hover:bg-crimson-dark transition-all">
+                    Sacred Venues
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- 2. MEANINGFUL WEDDING INVITATION & COUPLE SHOWCASE -->
+    <!-- =====================================================================
+         3. COUPLE & FAMILIES SECTION ("Two Families, One Heart")
+    ===================================================================== -->
     <section id="invitation" class="py-16 sm:py-24 px-4 ivory-silk-bg">
         <div class="max-w-5xl mx-auto">
-            <!-- Asymmetric Editorial Invitation Letter -->
-            <div class="royal-card rounded-3xl p-7 sm:p-12 md:p-14 mb-16 editorial-reveal">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-4 text-center lg:text-left border-b lg:border-b-0 lg:border-r border-gold/35 pb-6 lg:pb-0 lg:pr-8">
-                        <span class="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold block mb-2">Sacred Blessings</span>
-                        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-crimson leading-snug">
-                            Wedding Invitation
-                        </h2>
-                        <div class="mt-4 flex items-center justify-center lg:justify-start gap-2">
-                            <span class="h-px w-10 bg-gold"></span>
-                            <span class="w-2 h-2 rotate-45 bg-gold-dark"></span>
-                            <span class="h-px w-10 bg-gold"></span>
-                        </div>
-                        <p class="font-editorial italic text-lg text-gold-dark mt-3">
-                            Thursday, 28 January 2027
-                        </p>
-                    </div>
-
-                    <div class="lg:col-span-8 space-y-4">
-                        <p class="font-editorial text-xl sm:text-2xl text-ink leading-relaxed">
-                            With the divine blessings of <strong class="font-semibold text-crimson">Lord Ganesha</strong>, our beloved <strong class="font-semibold text-crimson">family deities</strong>, and the blessings of our <strong class="font-semibold text-crimson">elders</strong>, we cordially invite you and your family to grace the auspicious wedding celebrations of
-                        </p>
-                        <p class="font-script text-4xl sm:text-5xl text-crimson py-1">
-                            Akhil &amp; Pooja
-                        </p>
-                        <p class="font-editorial text-lg sm:text-xl text-ink/90 leading-relaxed">
-                            We request the honour of your gracious presence and heartfelt blessings as the couple begins their sacred and joyful journey of togetherness.
-                        </p>
-                    </div>
+            <!-- Section Heading -->
+            <div class="text-center mb-12" data-reveal>
+                <span class="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold block mb-2">Sacred Union</span>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-crimson scroll-tracking">Two Families, One Heart</h2>
+                <div class="mt-4 flex items-center justify-center gap-2.5">
+                    <span class="h-px w-12 bg-gold"></span>
+                    <span class="w-2 h-2 rotate-45 bg-gold-dark"></span>
+                    <span class="h-px w-12 bg-gold"></span>
                 </div>
             </div>
 
-            <!-- Bride & Groom Portraits (image/akhil.jpeg and image/pooja.jpeg) -->
+            <!-- Invitation Blessing Card -->
+            <div class="royal-card rounded-3xl p-7 sm:p-11 mb-14 text-center max-w-3xl mx-auto" data-reveal>
+                <p class="font-editorial text-xl sm:text-2xl text-ink leading-relaxed">
+                    With immense joy and the blessings of our elders, we request the honour of your gracious presence and heartfelt blessings as <strong class="font-semibold text-crimson">Akhil</strong> &amp; <strong class="font-semibold text-crimson">Dr. Pooja</strong> embark upon their beautiful journey of lifelong togetherness.
+                </p>
+            </div>
+
+            <!-- Groom & Bride Portrait Cards -->
             <div id="couple" class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-stretch">
-                <!-- Groom: Akhil -->
-                <article class="royal-card rounded-3xl p-6 sm:p-9 text-center flex flex-col items-center editorial-reveal">
+                <!-- The Groom — Akhil -->
+                <article class="royal-card rounded-3xl p-6 sm:p-9 text-center flex flex-col items-center" data-reveal>
                     <div class="w-48 sm:w-56 aspect-[4/5] arch-mask overflow-hidden border-2 border-gold/75 shadow-xl bg-ivory-warm shimmer-card group mb-6">
                         <img
                             src="image/akhil.jpeg"
                             alt="Akhil — Son of Shri Jashvantbhai Parsottambhai Patel and Smt. Bharatiben Jashvantbhai Patel"
                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            onerror="handleImageFallback(this, 'image/akhil.jpeg', 'Akhil Portrait')"
+                            onerror="handleRoyalPortraitFallback(this, 'image/akhil.jpeg', 'Akhil')"
                         >
                     </div>
                     <span class="text-[11px] uppercase tracking-[0.24em] font-semibold text-gold-dark">The Groom</span>
@@ -569,20 +609,20 @@
                     <p class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
                         Shri Jashvantbhai Parsottambhai Patel
                     </p>
-                    <p class="font-editorial italic text-base text-gold-dark my-0.5">and</p>
+                    <p class="font-editorial italic text-base text-gold-dark my-0.5">&amp;</p>
                     <p class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
                         Smt. Bharatiben Jashvantbhai Patel
                     </p>
                 </article>
 
-                <!-- Bride: Dr. Pooja -->
-                <article class="royal-card rounded-3xl p-6 sm:p-9 text-center flex flex-col items-center editorial-reveal">
+                <!-- The Bride — Dr. Pooja -->
+                <article class="royal-card rounded-3xl p-6 sm:p-9 text-center flex flex-col items-center" data-reveal>
                     <div class="w-48 sm:w-56 aspect-[4/5] arch-mask overflow-hidden border-2 border-gold/75 shadow-xl bg-ivory-warm shimmer-card group mb-6">
                         <img
                             src="image/pooja.jpeg"
                             alt="Dr. Pooja — Daughter of Dr. Pareshbhai Chaturbhai Patel and Smt. Parulben Pareshbhai Patel"
                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            onerror="handleImageFallback(this, 'image/pooja.jpeg', 'Dr. Pooja Portrait')"
+                            onerror="handleRoyalPortraitFallback(this, 'image/pooja.jpeg', 'Dr. Pooja')"
                         >
                     </div>
                     <span class="text-[11px] uppercase tracking-[0.24em] font-semibold text-gold-dark">The Bride</span>
@@ -592,7 +632,7 @@
                     <p class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
                         Dr. Pareshbhai Chaturbhai Patel
                     </p>
-                    <p class="font-editorial italic text-base text-gold-dark my-0.5">and</p>
+                    <p class="font-editorial italic text-base text-gold-dark my-0.5">&amp;</p>
                     <p class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
                         Smt. Parulben Pareshbhai Patel
                     </p>
@@ -601,24 +641,26 @@
         </div>
     </section>
 
-    <!-- 3. WEDDING CELEBRATIONS SCHEDULE WITH HINDI & ENGLISH INFO ICONS -->
+    <!-- =====================================================================
+         4. WEDDING CELEBRATIONS TIMELINE (No Add to Calendar, No Top Hint)
+    ===================================================================== -->
     <section id="schedule" class="py-16 sm:py-24 px-4 bg-ivory-warm border-y border-gold/35">
         <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-12 editorial-reveal">
-                <span class="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold block mb-2">Sacred Traditions</span>
+            <div class="text-center mb-12" data-reveal>
+                <span class="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold block mb-2">Auspicious Moments</span>
                 <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-crimson scroll-tracking">Wedding Celebrations</h2>
             </div>
 
-            <!-- WEDNESDAY, 27 JANUARY 2027 -->
-            <div class="mb-12 editorial-reveal">
+            <!-- DAY 1 — WEDNESDAY, 27 JANUARY 2027 -->
+            <div class="mb-12" data-reveal>
                 <div class="flex items-center gap-3 mb-5">
                     <span class="bg-crimson text-gold-light px-4 py-1.5 rounded-full font-editorial text-lg sm:text-xl font-semibold shadow-sm">
-                        Wednesday, 27 January 2027
+                        Day 1 — Wednesday, 27 January 2027
                     </span>
                     <div class="h-px flex-1 bg-gold/45"></div>
                 </div>
 
-                <!-- 5:00 PM – Ganesh Sthapna -->
+                <!-- 5:00 PM — Ganesh Sthapna -->
                 <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
                     <div class="flex items-start gap-4">
                         <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
@@ -638,17 +680,17 @@
                 </div>
             </div>
 
-            <!-- THURSDAY, 28 JANUARY 2027 -->
-            <div class="editorial-reveal">
+            <!-- DAY 2 — THURSDAY, 28 JANUARY 2027 -->
+            <div data-reveal>
                 <div class="flex items-center gap-3 mb-5">
                     <span class="bg-crimson text-gold-light px-4 py-1.5 rounded-full font-editorial text-lg sm:text-xl font-semibold shadow-sm">
-                        Thursday, 28 January 2027
+                        Day 2 — Thursday, 28 January 2027
                     </span>
                     <div class="h-px flex-1 bg-gold/45"></div>
                 </div>
 
                 <div class="space-y-4">
-                    <!-- 9:00 AM – Mandap Muhurat -->
+                    <!-- 9:00 AM — Mandap Muhurat -->
                     <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
                         <div class="flex items-start gap-4">
                             <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
@@ -667,7 +709,7 @@
                         </button>
                     </div>
 
-                    <!-- 11:00 AM – Bhojan Samarambh -->
+                    <!-- 11:00 AM — Bhojan Samarambh -->
                     <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
                         <div class="flex items-start gap-4">
                             <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
@@ -686,7 +728,7 @@
                         </button>
                     </div>
 
-                    <!-- 12:30 PM – Grahshanti -->
+                    <!-- 12:30 PM — Grahshanti -->
                     <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
                         <div class="flex items-start gap-4">
                             <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
@@ -705,7 +747,7 @@
                         </button>
                     </div>
 
-                    <!-- 3:15 PM – Varghodo -->
+                    <!-- 3:15 PM — Varghodo -->
                     <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
                         <div class="flex items-start gap-4">
                             <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
@@ -724,7 +766,7 @@
                         </button>
                     </div>
 
-                    <!-- 6:30 PM – Jan Prasthan -->
+                    <!-- 6:30 PM — Jan Prasthan -->
                     <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
                         <div class="flex items-start gap-4">
                             <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
@@ -734,7 +776,7 @@
                             <div>
                                 <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson leading-tight">Jan Prasthan</h3>
                                 <p class="text-sm sm:text-base text-ink/85 mt-1">
-                                    The groom's procession departs from Vanoda towards Ridham Party Plot, Baleviya.
+                                    Groom's procession departs from Vanoda towards Ridham Party Plot, Baleviya.
                                 </p>
                             </div>
                         </div>
@@ -743,7 +785,7 @@
                         </button>
                     </div>
 
-                    <!-- 9:30 PM – Hast Melap -->
+                    <!-- 9:30 PM — Hast Melap -->
                     <div class="royal-crimson-bg text-ivory rounded-2xl p-6 sm:p-7 border-2 border-gold shadow-xl flex items-start justify-between gap-4">
                         <div class="flex items-start gap-4">
                             <div class="shrink-0 bg-gold/20 border border-gold rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
@@ -766,20 +808,22 @@
         </div>
     </section>
 
-    <!-- 4. VENUES SECTION -->
+    <!-- =====================================================================
+         5. SACRED VENUES SECTION
+    ===================================================================== -->
     <section id="venues" class="py-16 sm:py-24 px-4 ivory-silk-bg">
         <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-12 editorial-reveal">
-                <span class="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold block mb-2">Locations &amp; Routes</span>
-                <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-crimson scroll-tracking">Wedding Venues</h2>
+            <div class="text-center mb-12" data-reveal>
+                <span class="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold block mb-2">Locations &amp; Directions</span>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-crimson scroll-tracking">Sacred Venues</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- VENUE 1 – INDRAPRASTHA -->
-                <div class="royal-card rounded-2xl overflow-hidden flex flex-col justify-between editorial-reveal">
+                <!-- VENUE 1 — INDRAPRASTHA -->
+                <div class="royal-card rounded-2xl overflow-hidden flex flex-col justify-between" data-reveal>
                     <div>
                         <div class="royal-crimson-bg px-6 py-4 flex items-center justify-between border-b border-gold/45">
-                            <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Venue 1 – Indraprastha</span>
+                            <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Venue 1 — Indraprastha</span>
                             <span class="text-xs text-gold-pale/90">Vanoda</span>
                         </div>
                         <div class="p-6 sm:p-8">
@@ -791,7 +835,7 @@
                                 Gujarat – 388235.
                             </p>
                             <p class="text-sm text-gold-dark font-medium mb-5">
-                                Venue for Ganesh Sthapna and the morning wedding ceremonies.
+                                Ganesh Sthapna &amp; Morning Ceremonies
                             </p>
 
                             <div class="rounded-xl overflow-hidden border border-gold/45 h-44 bg-ivory-warm">
@@ -816,23 +860,23 @@
                     </div>
                 </div>
 
-                <!-- VENUE 2 – RIDHAM PARTY PLOT -->
-                <div class="royal-card rounded-2xl overflow-hidden flex flex-col justify-between editorial-reveal">
+                <!-- VENUE 2 — RIDHAM PARTY PLOT -->
+                <div class="royal-card rounded-2xl overflow-hidden flex flex-col justify-between" data-reveal>
                     <div>
                         <div class="royal-crimson-bg px-6 py-4 flex items-center justify-between border-b border-gold/45">
-                            <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Venue 2 – Ridham Party Plot</span>
+                            <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Venue 2 — Ridham Party Plot</span>
                             <span class="text-xs text-gold-pale/90">Baleviya</span>
                         </div>
                         <div class="p-6 sm:p-8">
                             <h3 class="font-editorial text-3xl font-bold text-crimson mb-3">Ridham Party Plot</h3>
                             <p class="font-editorial text-lg sm:text-xl text-ink leading-relaxed mb-3">
-                                Ridham Party Plot (Ridham Part Plot),<br>
+                                Ridham Party Plot,<br>
                                 Indore–Ahmedabad Highway,<br>
                                 Near BPCL Pump, Baleviya,<br>
                                 Sonipur, Gujarat – 388239.
                             </p>
                             <p class="text-sm text-gold-dark font-medium mb-5">
-                                Venue for the wedding celebration.
+                                Jan Arrival &amp; Hast Melap
                             </p>
 
                             <div class="rounded-xl overflow-hidden border border-gold/45 h-44 bg-ivory-warm">
@@ -860,14 +904,16 @@
         </div>
     </section>
 
-    <!-- 5. WITH REGARDS & REFERENCE CONTACTS (Travel, Routes & Timings) -->
+    <!-- =====================================================================
+         6. WITH WARM REGARDS & TRAVEL, ROUTES & TIMING REFERENCE
+    ===================================================================== -->
     <section id="reference" class="py-16 sm:py-24 px-4 bg-ivory-warm border-t border-gold/35">
         <div class="max-w-5xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-stretch">
 
-                <!-- WITH REGARDS FROM / INDRAPRASTHA FAMILY -->
-                <div class="lg:col-span-5 royal-card rounded-2xl p-7 sm:p-9 text-center flex flex-col justify-center editorial-reveal">
-                    <span class="text-[11px] uppercase tracking-[0.24em] text-gold-dark font-semibold block mb-2">With Regards From</span>
+                <!-- WITH WARM REGARDS / INDRAPRASTHA FAMILY -->
+                <div class="lg:col-span-5 royal-card rounded-2xl p-7 sm:p-9 text-center flex flex-col justify-center" data-reveal>
+                    <span class="text-[11px] uppercase tracking-[0.24em] text-gold-dark font-semibold block mb-2">With Warm Regards</span>
                     <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson mb-5">INDRAPRASTHA FAMILY</h2>
 
                     <div class="flex items-center justify-center gap-2 mb-6">
@@ -883,13 +929,13 @@
                     </ul>
                 </div>
 
-                <!-- REFERENCE CONTACTS FOR TRAVEL, ROUTES & TIMINGS -->
-                <div class="lg:col-span-7 royal-card rounded-2xl p-7 sm:p-9 editorial-reveal">
+                <!-- FOR TRAVEL, ROUTES & TIMING REFERENCE -->
+                <div class="lg:col-span-7 royal-card rounded-2xl p-7 sm:p-9" data-reveal>
                     <div class="mb-6">
-                        <span class="text-[11px] uppercase tracking-[0.22em] text-gold-dark font-semibold block mb-1">Reference Contacts</span>
-                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson">Travel, Routes &amp; Timings Reference</h2>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-gold-dark font-semibold block mb-1">Route &amp; Schedule Guide</span>
+                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson">For Travel, Routes &amp; Timing Reference</h2>
                         <p class="text-xs sm:text-sm text-ink/80 mt-1.5 leading-relaxed">
-                            For reference if you are struggling with anything—such as travel, routes, or ceremony timings—you may reach out to:
+                            For reference if you need any assistance with routes, travel directions, or ceremony timings, you may contact:
                         </p>
                     </div>
 
@@ -948,14 +994,16 @@
         </div>
     </section>
 
-    <!-- 6. CLOSING BLESSING & FOOTER -->
+    <!-- =====================================================================
+         7. FOOTER (Clean Blessing — No Hashtag at Bottom)
+    ===================================================================== -->
     <footer class="royal-crimson-bg text-ivory py-14 px-4 text-center border-t-4 border-gold">
         <div class="max-w-2xl mx-auto">
             <p class="font-editorial italic text-xl sm:text-2xl text-gold-light mb-3">
                 Your presence is our greatest blessing.
             </p>
             <p class="font-editorial text-lg sm:text-xl text-gold-pale max-w-lg mx-auto mb-6 leading-relaxed">
-                We eagerly await your presence and blessings on this auspicious occasion.
+                We eagerly await celebrating this auspicious occasion with you.
             </p>
 
             <h2 class="font-script text-4xl sm:text-5xl gold-foil mb-1">
@@ -967,49 +1015,51 @@
         </div>
     </footer>
 
-    <!-- SCRIPTS -->
+    <!-- =====================================================================
+         JAVASCRIPT ENGINE (Fail-Safe Curtains, Audio, Scroll & Modals)
+    ===================================================================== -->
     <script>
-        // 1. Ceremony Meanings Database (Hindi & English)
+        /* 1. BILINGUAL CEREMONY MEANINGS (Hindi & English) */
         const CEREMONY_MEANINGS = {
             'ganesh-sthapna': {
                 title: 'Ganesh Sthapna',
-                time: 'Wednesday, 27 January 2027 • 5:00 PM',
-                hindi: 'भगवान श्री गणेश का आह्वान और स्थापना कर शुभ विवाह उत्सव का विधिवत शुभारंभ करना, ताकि सभी कार्य निर्विघ्न और मंगलमय संपन्न हों।',
-                english: 'Invoking and installing Lord Ganesha—the remover of obstacles—to mark the auspicious beginning of the wedding festivities with peace and good fortune.'
+                time: 'Day 1 • Wednesday, 27 January 2027 • 5:00 PM',
+                hindi: 'भगवान श्री गणेश का आह्वान और स्थापना कर शुभ विवाह उत्सव का विधिवत शुभारंभ करना, ताकि सभी मांगलिक कार्य निर्विघ्न और मंगलमय संपन्न हों।',
+                english: 'Invoking and installing Lord Ganesha—the remover of obstacles—to mark the auspicious beginning of the wedding festivities with peace, wisdom, and good fortune.'
             },
             'mandap-muhurat': {
                 title: 'Mandap Muhurat',
-                time: 'Thursday, 28 January 2027 • 9:00 AM',
+                time: 'Day 2 • Thursday, 28 January 2027 • 9:00 AM',
                 hindi: 'शुभ मुहूर्त में विवाह मंडप की स्थापना और पूजन, जो परिवार की एकता, पवित्रता और मंगलकामना का प्रतीक है।',
-                english: 'Consecrating the sacred wedding canopy (Mandap) at an auspicious hour, symbolizing shelter, family harmony, and divine blessings for the marriage.'
+                english: 'Consecrating the sacred wedding canopy (Mandap) at an auspicious hour, symbolizing shelter, family harmony, and divine blessings for the union.'
             },
             'bhojan-samarambh': {
                 title: 'Bhojan Samarambh',
-                time: 'Thursday, 28 January 2027 • 11:00 AM',
-                hindi: 'सभी परिजनों और अतिथियों का आदर-सत्कार करते हुए सामूहिक पारंपरिक भोजन का आयोजन, जो स्नेह और आतिथ्य की भावना को दर्शाता है।',
-                english: 'A traditional festive meal shared with family and guests, celebrating warmth, togetherness, and heartfelt Indian hospitality.'
+                time: 'Day 2 • Thursday, 28 January 2027 • 11:00 AM',
+                hindi: 'सभी परिजनों और अतिथियों का आदर-सत्कार करते हुए पारंपरिक प्रीतिभोज का आयोजन, जो स्नेह और आत्मीयता की भावना को दर्शाता है।',
+                english: 'A traditional festive meal shared with family and loved ones, celebrating warmth, togetherness, and heartfelt Indian hospitality.'
             },
             'grahshanti': {
                 title: 'Grahshanti',
-                time: 'Thursday, 28 January 2027 • 12:30 PM',
-                hindi: 'वैदिक मंत्रों और हवन के माध्यम से नवदंपति और परिवार के लिए शांति, समृद्धि तथा ग्रहों की अनुकूलता की प्रार्थना करना।',
-                english: 'Sacred Vedic prayers and rituals seeking peace, prosperity, and harmonious blessings for the couple and both families.'
+                time: 'Day 2 • Thursday, 28 January 2027 • 12:30 PM',
+                hindi: 'वैदिक मंत्रों और हवन के माध्यम से नवदंपति और परिवार के लिए शांति, समृद्धि तथा नवग्रहों की अनुकूलता की प्रार्थना करना।',
+                english: 'Sacred Vedic prayers and homa rituals seeking peace, prosperity, and harmonious celestial blessings for the couple and both families.'
             },
             'varghodo': {
                 title: 'Varghodo',
-                time: 'Thursday, 28 January 2027 • 3:15 PM',
+                time: 'Day 2 • Thursday, 28 January 2027 • 3:15 PM',
                 hindi: 'वर की उत्साहपूर्ण शोभायात्रा, जिसमें पारंपरिक संगीत, नृत्य और उल्लास के साथ विवाह की खुशियां मनाई जाती हैं।',
-                english: 'A joyous celebratory procession of the groom accompanied by music, dance, and festive cheer among family and friends.'
+                english: 'A joyous celebratory procession of the groom accompanied by traditional music, dancing, and festive cheer among family and friends.'
             },
             'jan-prasthan': {
                 title: 'Jan Prasthan',
-                time: 'Thursday, 28 January 2027 • 6:30 PM',
-                hindi: 'वर पक्ष (जान) का शुभ आशीर्वाद के साथ विवाह स्थल की ओर प्रस्थान करना।',
+                time: 'Day 2 • Thursday, 28 January 2027 • 6:30 PM',
+                hindi: 'वर पक्ष (जान) का बड़ों के शुभ आशीर्वाद के साथ विवाह स्थल की ओर प्रस्थान करना।',
                 english: 'The ceremonial departure of the groom’s wedding procession (Jan) from Vanoda towards Ridham Party Plot, Baleviya.'
             },
             'hast-melap': {
                 title: 'Hast Melap',
-                time: 'Thursday, 28 January 2027 • 9:30 PM',
+                time: 'Day 2 • Thursday, 28 January 2027 • 9:30 PM',
                 hindi: 'वर और वधू के हाथों का पावन मिलन, जो जीवनभर साथ निभाने, विश्वास, सम्मान और प्रेम के पवित्र बंधन का प्रतीक है।',
                 english: 'The sacred joining of the bride’s and groom’s hands, symbolizing lifelong companionship, mutual respect, trust, and unity.'
             }
@@ -1042,29 +1092,29 @@
             if (e.key === 'Escape') closeCeremonyModal();
         });
 
-        // 2. Ambient Wedding Music (Web Audio API Indian Classical Drone & Melody + Optional Local Audio)
+        /* 2. RAAG YAMAN / TANPURA & SITAR AMBIENT AUDIO ENGINE */
         const weddingAudioEngine = (function () {
             let ctx = null;
             let isPlaying = false;
             let masterGain = null;
             let melodyTimer = null;
 
-            // Raga Yaman inspired soft notes (frequencies in Hz)
-            const ragaNotes = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33];
+            // Raag Yaman Kalyan notes in Hz (Sa, Re, Ga, Ma#, Pa, Dha, Ni, Sa')
+            const yamanScale = [293.66, 329.63, 369.99, 415.30, 440.00, 493.88, 554.37, 587.33];
+            const phrasePattern = [0, 1, 2, 4, 3, 2, 1, 0, 4, 5, 6, 7, 6, 4, 2, 1];
             let stepIndex = 0;
 
-            function startSynth() {
+            function initAudioGraph() {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass) return;
+                if (!AudioContextClass) return false;
 
                 if (!ctx) {
                     ctx = new AudioContextClass();
                     masterGain = ctx.createGain();
-                    masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
-                    masterGain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 1.5);
+                    masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
                     masterGain.connect(ctx.destination);
 
-                    // Warm Tanpura-like Drone (Sa = D3 146.83Hz & Pa = A3 220Hz)
+                    // Warm Tanpura Drone (Sa = D3 146.83Hz & Pa = A3 220Hz)
                     [146.83, 220.00].forEach(freq => {
                         const osc = ctx.createOscillator();
                         const filter = ctx.createBiquadFilter();
@@ -1074,85 +1124,95 @@
                         osc.frequency.setValueAtTime(freq, ctx.currentTime);
 
                         filter.type = 'lowpass';
-                        filter.frequency.setValueAtTime(520, ctx.currentTime);
+                        filter.frequency.setValueAtTime(480, ctx.currentTime);
 
-                        droneGain.gain.setValueAtTime(0.22, ctx.currentTime);
+                        droneGain.gain.setValueAtTime(0.2, ctx.currentTime);
 
                         osc.connect(filter);
                         filter.connect(droneGain);
                         droneGain.connect(masterGain);
                         osc.start();
                     });
-                } else if (ctx.state === 'suspended') {
-                    ctx.resume();
                 }
+                return true;
+            }
 
-                masterGain.gain.cancelScheduledValues(ctx.currentTime);
-                masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.001), ctx.currentTime);
-                masterGain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.8);
-
-                // Gentle plucked/flute-like phrase interval
+            function startMelodyLoop() {
+                if (melodyTimer) clearInterval(melodyTimer);
                 melodyTimer = setInterval(() => {
                     if (!isPlaying || !ctx || ctx.state !== 'running') return;
                     const now = ctx.currentTime;
-                    const freq = ragaNotes[stepIndex % ragaNotes.length];
+                    const noteIdx = phrasePattern[stepIndex % phrasePattern.length];
+                    const freq = yamanScale[noteIdx];
                     stepIndex++;
 
-                    const noteOsc = ctx.createOscillator();
+                    // Soft Sitar/Bansuri harmonic blend
+                    const oscMain = ctx.createOscillator();
+                    const oscHarm = ctx.createOscillator();
                     const noteGain = ctx.createGain();
-                    noteOsc.type = 'sine';
-                    noteOsc.frequency.setValueAtTime(freq, now);
+
+                    oscMain.type = 'sine';
+                    oscMain.frequency.setValueAtTime(freq, now);
+
+                    oscHarm.type = 'triangle';
+                    oscHarm.frequency.setValueAtTime(freq * 2, now);
+
+                    const harmGain = ctx.createGain();
+                    harmGain.gain.setValueAtTime(0.035, now);
 
                     noteGain.gain.setValueAtTime(0.0001, now);
-                    noteGain.gain.linearRampToValueAtTime(0.14, now + 0.18);
-                    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+                    noteGain.gain.linearRampToValueAtTime(0.15, now + 0.14);
+                    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
 
-                    noteOsc.connect(noteGain);
+                    oscMain.connect(noteGain);
+                    oscHarm.connect(harmGain);
+                    harmGain.connect(noteGain);
                     noteGain.connect(masterGain);
-                    noteOsc.start(now);
-                    noteOsc.stop(now + 2.0);
-                }, 1450);
-            }
 
-            function stopSynth() {
-                if (melodyTimer) {
-                    clearInterval(melodyTimer);
-                    melodyTimer = null;
-                }
-                if (ctx && masterGain) {
-                    masterGain.gain.cancelScheduledValues(ctx.currentTime);
-                    masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.001), ctx.currentTime);
-                    masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
-                }
+                    oscMain.start(now);
+                    oscHarm.start(now);
+                    oscMain.stop(now + 1.95);
+                    oscHarm.stop(now + 1.95);
+                }, 1350);
             }
 
             function setPlaying(shouldPlay) {
-                isPlaying = shouldPlay;
                 const btn = document.getElementById('music-toggle-btn');
                 const label = document.getElementById('music-status-label');
-                const localAudio = document.getElementById('local-wedding-audio');
 
                 if (shouldPlay) {
-                    if (localAudio && localAudio.readyState >= 2) {
-                        localAudio.play().catch(() => {});
+                    if (!initAudioGraph()) return;
+                    if (ctx.state === 'suspended') {
+                        ctx.resume().catch(() => {});
                     }
-                    startSynth();
-                    btn.classList.remove('music-paused');
-                    label.textContent = 'Music On';
+                    isPlaying = true;
+                    masterGain.gain.cancelScheduledValues(ctx.currentTime);
+                    masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), ctx.currentTime);
+                    masterGain.gain.exponentialRampToValueAtTime(0.085, ctx.currentTime + 0.9);
+                    startMelodyLoop();
+
+                    if (btn) btn.classList.remove('music-paused');
+                    if (label) label.textContent = 'Music On';
                 } else {
-                    if (localAudio) localAudio.pause();
-                    stopSynth();
-                    btn.classList.add('music-paused');
-                    label.textContent = 'Play Music';
+                    isPlaying = false;
+                    if (melodyTimer) {
+                        clearInterval(melodyTimer);
+                        melodyTimer = null;
+                    }
+                    if (ctx && masterGain) {
+                        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+                        masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), ctx.currentTime);
+                        masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+                    }
+                    if (btn) btn.classList.add('music-paused');
+                    if (label) label.textContent = 'Play Music';
                 }
             }
 
             return {
                 toggle: () => setPlaying(!isPlaying),
-                playIfRequested: (enable) => {
-                    if (enable) setPlaying(true);
-                },
-                isPlaying: () => isPlaying
+                start: () => setPlaying(true),
+                isRunning: () => isPlaying && ctx && ctx.state === 'running'
             };
         })();
 
@@ -1160,97 +1220,131 @@
             weddingAudioEngine.toggle();
         }
 
-        // 3. Preloader Entrance (Auto-drops onto page & starts/unlocks music smoothly)
-        let entered = false;
-        function enterInvitation(withMusic) {
-            if (entered) return;
-            entered = true;
-            if (withMusic) {
-                weddingAudioEngine.playIfRequested(true);
+        function unlockAudioOnGesture() {
+            if (!weddingAudioEngine.isRunning()) {
+                weddingAudioEngine.start();
             }
+            if (weddingAudioEngine.isRunning()) {
+                window.removeEventListener('pointerdown', unlockAudioOnGesture);
+                window.removeEventListener('touchstart', unlockAudioOnGesture);
+                window.removeEventListener('keydown', unlockAudioOnGesture);
+            }
+        }
 
-            const loader = document.getElementById('royal-preloader');
-            if (loader) {
-                loader.style.opacity = '0';
-                loader.style.pointerEvents = 'none';
+        /* 3. FAIL-SAFE OPENING CURTAIN PARTING PIPELINE */
+        let curtainsHaveParted = false;
+        function partOpeningCurtains(userInitiated) {
+            if (userInitiated) {
+                weddingAudioEngine.start();
+            }
+            if (curtainsHaveParted) return;
+            curtainsHaveParted = true;
+
+            const curtain = document.getElementById('opening-curtain');
+            if (curtain) {
+                curtain.classList.add('curtains-parting');
                 setTimeout(() => {
-                    loader.style.display = 'none';
-                }, 950);
+                    curtain.style.display = 'none';
+                }, 1350);
             }
+
+            // Ensure first visible sections reveal immediately once curtains part
+            revealAllVisibleElements();
         }
 
-        function unlockMusicOnFirstGesture() {
-            if (!weddingAudioEngine.isPlaying()) {
-                weddingAudioEngine.playIfRequested(true);
-            }
-            window.removeEventListener('pointerdown', unlockMusicOnFirstGesture);
-            window.removeEventListener('keydown', unlockMusicOnFirstGesture);
-            window.removeEventListener('scroll', unlockMusicOnFirstGesture);
-        }
-
+        // Attempt music start & schedule guaranteed curtain parting at 3.6s
         window.addEventListener('DOMContentLoaded', () => {
-            // Attempt immediate autoplay on load
-            weddingAudioEngine.playIfRequested(true);
+            weddingAudioEngine.start();
+            window.addEventListener('pointerdown', unlockAudioOnGesture, { passive: true });
+            window.addEventListener('touchstart', unlockAudioOnGesture, { passive: true });
+            window.addEventListener('keydown', unlockAudioOnGesture, { passive: true });
 
-            // If browser blocked autoplay before gesture, start seamlessly on first interaction
-            window.addEventListener('pointerdown', unlockMusicOnFirstGesture, { passive: true });
-            window.addEventListener('keydown', unlockMusicOnFirstGesture, { passive: true });
-            window.addEventListener('scroll', unlockMusicOnFirstGesture, { passive: true });
-
-            // Automatically drop onto invitation page after opening animation
-            setTimeout(() => enterInvitation(false), 3900);
+            setTimeout(() => {
+                partOpeningCurtains(false);
+            }, 3600);
         });
 
-        // 4. Portrait / Photo Frame Fallback
-        function handleImageFallback(imgEl, srcPath, label) {
-            if (!imgEl || imgEl.dataset.fallbackDone) return;
-            imgEl.dataset.fallbackDone = 'true';
+        // Hard safety net: never allow curtain to block page past 5 seconds
+        setTimeout(() => {
+            partOpeningCurtains(false);
+        }, 5000);
+
+        /* 4. GRACEFUL ROYAL ARCH FALLBACK FOR PORTRAITS */
+        function handleRoyalPortraitFallback(imgEl, srcPath, label) {
+            if (!imgEl || imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = 'true';
             imgEl.style.display = 'none';
 
-            const box = document.createElement('div');
-            box.className = 'w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-ivory-warm to-[#ECE0C9] text-ink border border-dashed border-gold/75';
-            box.innerHTML = `
-                <div class="w-11 h-11 rounded-full border border-gold/70 bg-ivory-card flex items-center justify-center text-crimson mb-2.5">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                </div>
-                <span class="font-editorial text-lg font-bold text-crimson">${label}</span>
-                <span class="mt-1 px-2.5 py-0.5 rounded bg-ivory-card border border-gold/45 font-mono text-[11px] text-gold-dark">${srcPath}</span>
+            const fallback = document.createElement('div');
+            fallback.className = 'w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-crimson-light via-crimson to-crimson-dark text-gold-pale';
+            fallback.innerHTML = `
+                <svg class="w-14 h-14 text-gold-light mb-3 opacity-90" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M16 72 L16 36 C16 18 28 10 40 10 C52 10 64 18 64 36 L64 72" />
+                    <circle cx="40" cy="34" r="10" />
+                    <path d="M26 62 C26 52 54 52 54 62" />
+                </svg>
+                <span class="font-script text-3xl text-gold-light leading-tight">${label}</span>
+                <span class="mt-2 px-2.5 py-0.5 rounded-full border border-gold/45 bg-crimson-dark/70 font-mono text-[10px] text-gold-pale/85">${srcPath}</span>
             `;
-            imgEl.parentElement.appendChild(box);
+            imgEl.parentElement.appendChild(fallback);
         }
 
-        // 5. Scroll Progress & Editorial Reveal
-        window.addEventListener('scroll', () => {
+        /* 5. FAIL-SAFE SCROLL REVEALS & PARALLAX TRACKING */
+        function updateScrollProgress() {
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const progress = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
             document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
-        }, { passive: true });
+        }
+
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        updateScrollProgress();
+
+        function revealAllVisibleElements() {
+            const targets = document.querySelectorAll('[data-reveal]');
+            targets.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 1.1) {
+                    el.classList.add('is-visible');
+                }
+            });
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12 });
+            const revealTargets = document.querySelectorAll('[data-reveal]');
 
-            document.querySelectorAll('.editorial-reveal').forEach(el => observer.observe(el));
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+                revealTargets.forEach(el => observer.observe(el));
+            } else {
+                revealTargets.forEach(el => el.classList.add('is-visible'));
+            }
+
+            // 1500ms Fail-Safe: Guarantee all sections become visible even if observer stalls
+            setTimeout(() => {
+                document.querySelectorAll('[data-reveal]').forEach(el => {
+                    el.classList.add('is-visible');
+                });
+            }, 1500);
         });
 
-        // 6. Live Countdown to Thursday, 28 January 2027
-        (function startCountdown() {
-            const target = new Date('2027-01-28T09:00:00+05:30').getTime();
+        /* 6. LIVE COUNTDOWN TO THURSDAY, 28 JANUARY 2027 (09:00 AM IST) */
+        (function initCountdown() {
+            const targetTime = new Date('2027-01-28T09:00:00+05:30').getTime();
             const dEl = document.getElementById('cd-days');
             const hEl = document.getElementById('cd-hours');
             const mEl = document.getElementById('cd-minutes');
             const sEl = document.getElementById('cd-seconds');
 
-            function tick() {
-                const diff = target - Date.now();
+            function update() {
+                const diff = targetTime - Date.now();
                 if (diff <= 0) {
                     dEl.textContent = '00';
                     hEl.textContent = '00';
@@ -1264,72 +1358,94 @@
                 sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
             }
 
-            tick();
-            setInterval(tick, 1000);
+            update();
+            setInterval(update, 1000);
         })();
 
-        // 7. Floating Golden Particles
-        (function initParticles() {
-            const canvas = document.getElementById('shimmer-canvas');
+        /* 7. AMBIENT GOLDEN SPARKLES & MARIGOLD PETALS CANVAS */
+        (function initAmbientCanvas() {
+            const canvas = document.getElementById('ambient-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let w, h, dots;
+            let width = 0;
+            let height = 0;
+            let particles = [];
 
             function resize() {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
             }
 
-            function buildDots() {
-                const total = window.innerWidth < 640 ? 20 : 38;
-                dots = Array.from({ length: total }, () => ({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    r: Math.random() * 2 + 0.8,
-                    vy: Math.random() * 0.4 + 0.15,
+            function createParticles() {
+                const count = window.innerWidth < 640 ? 22 : 40;
+                particles = Array.from({ length: count }, (_, idx) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 2.4 + 1.1,
+                    vy: Math.random() * 0.42 + 0.16,
                     vx: (Math.random() - 0.5) * 0.25,
-                    a: Math.random() * 0.5 + 0.2,
-                    p: Math.random() * Math.PI * 2
+                    phase: Math.random() * Math.PI * 2,
+                    isPetal: idx % 5 === 0
                 }));
             }
 
-            function render() {
-                ctx.clearRect(0, 0, w, h);
-                dots.forEach(d => {
-                    d.y += d.vy;
-                    d.x += d.vx + Math.sin(d.p) * 0.15;
-                    d.p += 0.015;
-                    if (d.y > h + 10) { d.y = -10; d.x = Math.random() * w; }
-                    if (d.x > w + 10) d.x = -10;
-                    if (d.x < -10) d.x = w + 10;
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.y += p.vy;
+                    p.x += p.vx + Math.sin(p.phase) * 0.18;
+                    p.phase += 0.016;
 
-                    const alpha = d.a * (0.65 + 0.35 * Math.sin(d.p * 2));
-                    ctx.beginPath();
-                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(212, 175, 55, ${alpha.toFixed(3)})`;
-                    ctx.fill();
-                });
-                requestAnimationFrame(render);
+                    if (p.y > height + 12) { p.y = -12; p.x = Math.random() * width; }
+                    if (p.x > width + 12) p.x = -12;
+                    if (p.x < -12) p.x = width + 12;
+
+                    const alpha = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(p.phase * 2));
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    if (p.isPetal) {
+                        ctx.rotate(p.phase);
+                        ctx.fillStyle = `rgba(224, 152, 36, ${alpha.toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, p.size * 1.6, p.size * 0.9, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = `rgba(212, 175, 55, ${alpha.toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+                requestAnimationFrame(draw);
             }
 
             resize();
-            buildDots();
-            window.addEventListener('resize', () => { resize(); buildDots(); });
-            render();
+            createParticles();
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+            });
+            requestAnimationFrame(draw);
         })();
 
-        // 8. Toast & Copy Helper
-        let toastTimer;
+        /* 8. TOAST & CLIPBOARD ADDRESS COPY */
+        let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toast-notification');
-            document.getElementById('toast-message').textContent = msg;
+            const textEl = document.getElementById('toast-message');
+            if (!toast || !textEl) return;
+
+            textEl.textContent = msg;
             toast.classList.remove('opacity-0', 'translate-y-4');
             toast.classList.add('opacity-100', 'translate-y-0');
+
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2500);
+            }, 2400);
         }
 
         function copyAddress(addr) {
@@ -1341,9 +1457,9 @@
             ta.select();
             try {
                 document.execCommand('copy');
-                showToast('Address copied');
-            } catch (e) {
-                showToast('Unable to copy');
+                showToast('Address copied to clipboard');
+            } catch (err) {
+                showToast('Unable to copy address');
             }
             document.body.removeChild(ta);
         }
