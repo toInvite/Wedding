@@ -1,1844 +1,1352 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MILAN 2K26 – Together We Celebrate | DTAG & SEG CMT | CEEF Pune</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #060608;
-      --bg-elevated: rgba(18, 15, 11, 0.72);
-      --bg-card-hover: rgba(28, 23, 16, 0.85);
-      --glass-border: rgba(212, 175, 55, 0.24);
-      --glass-border-bright: rgba(255, 241, 184, 0.5);
-      --gold-1: #fff3c4;
-      --gold-2: #d4af37;
-      --gold-3: #997416;
-      --text-main: #f7f4ec;
-      --text-muted: #b5ad98;
-      --radius: 22px;
-      --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 22%, rgba(153, 116, 22, 0.12), transparent 44%),
-        radial-gradient(circle at 50% 80%, rgba(212, 175, 55, 0.08), transparent 48%);
-    }
-
-    body.no-scroll {
-      overflow: hidden;
-    }
-
-    h1, h2, h3, .brand-font {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 0.06em;
-    }
-
-    .gold-text {
-      background: linear-gradient(125deg, var(--gold-1) 0%, var(--gold-2) 50%, var(--gold-3) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* Ambient Floating Gold Particles */
-    #particles-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* ==================== SPLASH SCREEN ==================== */
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: radial-gradient(circle at center, #181308 0%, #050507 78%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      transition: opacity 0.95s ease, visibility 0.95s ease, transform 0.95s ease;
-    }
-
-    #splash-screen.hidden-splash {
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(1.06);
-      pointer-events: none;
-    }
-
-    .ring-wrapper {
-      position: relative;
-      width: 240px;
-      height: 240px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 28px;
-    }
-
-    .rotating-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      border-top-color: var(--gold-1);
-      border-right-color: var(--gold-2);
-      box-shadow: 0 0 36px rgba(212, 175, 55, 0.28);
-      animation: spinRing 7s linear infinite;
-    }
-
-    .rotating-ring::before {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border-radius: 50%;
-      border: 1px dashed rgba(212, 175, 55, 0.5);
-      animation: spinRingReverse 13s linear infinite;
-    }
-
-    .rotating-ring::after {
-      content: "";
-      position: absolute;
-      inset: 24px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 243, 196, 0.16);
-    }
-
-    .splash-logo {
-      opacity: 0;
-      transform: scale(0.82);
-      animation: logoEntrance 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards, pulseGlow 3.2s ease-in-out infinite 1.5s;
-      padding: 12px;
-    }
-
-    .splash-logo .title {
-      display: block;
-      font-family: 'Cinzel', serif;
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      line-height: 1.1;
-    }
-
-    .splash-logo .year {
-      display: block;
-      font-family: 'Cinzel', serif;
-      font-size: 2.15rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      margin-top: 2px;
-    }
-
-    .splash-logo .sub {
-      display: block;
-      font-size: 0.65rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .splash-org {
-      font-size: 0.8rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-2);
-      margin-bottom: 22px;
-      opacity: 0;
-      animation: fadeUp 1s ease forwards 0.55s;
-    }
-
-    .enter-btn {
-      padding: 12px 32px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(153, 116, 22, 0.08));
-      color: var(--gold-1);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
-      transition: var(--transition);
-      opacity: 0;
-      animation: fadeUp 1s ease forwards 0.8s;
-    }
-
-    .enter-btn:hover {
-      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
-      color: #090806;
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.55);
-      transform: translateY(-2px);
-    }
-
-    @keyframes spinRing {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes spinRingReverse {
-      to { transform: rotate(-360deg); }
-    }
-
-    @keyframes logoEntrance {
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.35)); }
-      50% { filter: drop-shadow(0 0 24px rgba(255, 243, 196, 0.65)); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ==================== MAIN SITE ==================== */
-    #main-site {
-      position: relative;
-      z-index: 2;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
-    }
-
-    #main-site.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .container {
-      width: min(1180px, 92%);
-      margin: 0 auto;
-    }
-
-    /* Navbar */
-    header.navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: rgba(7, 7, 10, 0.78);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 0;
-      gap: 16px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .brand-crest {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold-2);
-      display: grid;
-      place-items: center;
-      font-family: 'Cinzel', serif;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--gold-1);
-      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.32), rgba(10, 9, 7, 0.9));
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
-    }
-
-    .brand-text-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      transition: color 0.25s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold-1);
-    }
-
-    /* Glass Card Base */
-    .glass {
-      background: var(--bg-elevated);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 243, 196, 0.14);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 72px 0 44px;
-      text-align: center;
-    }
-
-    .hero-emblem {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 22px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(212, 175, 55, 0.6);
-      background: radial-gradient(circle at 30% 25%, rgba(212, 175, 55, 0.24), rgba(10, 9, 7, 0.88));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 40px rgba(212, 175, 55, 0.22), inset 0 0 18px rgba(212, 175, 55, 0.18);
-      position: relative;
-    }
-
-    .hero-emblem::after {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      border: 1px dashed rgba(212, 175, 55, 0.45);
-    }
-
-    .hero-emblem span:first-child {
-      font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-    }
-
-    .hero-emblem span:last-child {
-      font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 7px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.36);
-      background: rgba(212, 175, 55, 0.08);
-      color: var(--gold-1);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.3rem, 5.2vw, 4.2rem);
-      line-height: 1.12;
-      margin-bottom: 14px;
-    }
-
-    .hero-tagline {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
-      color: var(--gold-1);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .hero-subtitle {
-      max-width: 720px;
-      margin: 0 auto 38px;
-      color: var(--text-muted);
-      font-size: 1.04rem;
-    }
-
-    /* Countdown */
-    .countdown-box {
-      padding: 34px 26px;
-      margin: 0 auto 26px;
-      max-width: 840px;
-      position: relative;
-    }
-
-    .countdown-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-2);
-      margin-bottom: 20px;
-    }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .time-unit {
-      padding: 20px 10px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, rgba(255, 243, 196, 0.04) 0%, rgba(0, 0, 0, 0.25) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-    }
-
-    .time-num {
-      display: block;
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.9rem, 4vw, 2.9rem);
-      font-weight: 700;
-      color: var(--gold-1);
-      line-height: 1.1;
-      text-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
-    }
-
-    .time-label {
-      font-size: 0.74rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    /* Event Meta Pills */
-    .event-meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px 16px;
-      margin-top: 10px;
-    }
-
-    .meta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: rgba(18, 15, 11, 0.78);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      color: var(--gold-1);
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: var(--transition);
-    }
-
-    a.meta-pill:hover {
-      border-color: var(--gold-1);
-      background: rgba(212, 175, 55, 0.14);
-      transform: translateY(-2px);
-    }
-
-    /* General Sections */
-    section {
-      padding: 48px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .section-kicker {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-2);
-      margin-bottom: 6px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.65rem, 3.4vw, 2.4rem);
-      margin-bottom: 8px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .status-pill {
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      color: var(--gold-1);
-      white-space: nowrap;
-    }
-
-    .status-pill.revealed-pill {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(255, 243, 196, 0.12));
-      border-color: var(--gold-1);
-      color: #fff8dc;
-    }
-
-    /* Leadership Welcome */
-    .welcome-card {
-      padding: 40px 38px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .welcome-card::before {
-      content: "“";
-      position: absolute;
-      top: -22px;
-      left: 24px;
-      font-family: 'Cinzel', serif;
-      font-size: 7rem;
-      color: rgba(212, 175, 55, 0.14);
-      pointer-events: none;
-    }
-
-    .welcome-quote {
-      font-size: 1.06rem;
-      color: var(--text-main);
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .welcome-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(212, 175, 55, 0.18);
-    }
-
-    .welcome-signoff {
-      color: var(--gold-1);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    .welcome-signoff span {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-
-    /* Event Highlights */
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
-    }
-
-    .highlight-card {
-      padding: 28px;
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .highlight-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .highlight-card:hover {
-      transform: translateY(-6px);
-      background: var(--bg-card-hover);
-      border-color: var(--glass-border-bright);
-      box-shadow: 0 24px 55px rgba(212, 175, 55, 0.12);
-    }
-
-    .highlight-card:hover::after {
-      opacity: 1;
-    }
-
-    .highlight-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(153, 116, 22, 0.06));
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: var(--gold-1);
-    }
-
-    .highlight-card h3 {
-      font-size: 1.15rem;
-      color: var(--gold-1);
-      margin-bottom: 10px;
-    }
-
-    .highlight-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* Venue & Dress Code Grid */
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 24px;
-    }
-
-    .feature-panel {
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-color: rgba(255, 243, 196, 0.38);
-    }
-
-    .panel-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .panel-top h3 {
-      font-size: 1.3rem;
-      color: var(--gold-1);
-    }
-
-    .venue-name {
-      font-family: 'Cinzel', serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .panel-copy {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 14px;
-    }
-
-    .style-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 18px;
-    }
-
-    .style-tag {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--gold-1);
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-
-    .bonus-note {
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      color: var(--gold-1);
-      font-size: 0.85rem;
-    }
-
-    .map-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
-      color: #090806;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.28);
-      transition: var(--transition);
-      align-self: flex-start;
-    }
-
-    .map-btn:hover {
-      filter: brightness(1.1);
-      transform: translateY(-2px);
-    }
-
-    /* Games & Activities Section (Fun Awaits Everyone + Hidden Till Last Moment) */
-    .games-card {
-      padding: 36px 32px;
-      position: relative;
-      overflow: hidden;
-      animation: subtleBorderGlow 4s ease-in-out infinite;
-    }
-
-    @keyframes subtleBorderGlow {
-      0%, 100% {
-        border-color: rgba(212, 175, 55, 0.26);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      }
-      50% {
-        border-color: rgba(212, 175, 55, 0.56);
-        box-shadow: 0 20px 52px rgba(212, 175, 55, 0.16);
-      }
-    }
-
-    .games-top-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-    }
-
-    .games-top-banner h3 {
-      font-size: 1.45rem;
-      color: var(--gold-1);
-      margin-bottom: 6px;
-    }
-
-    .mystery-games-box {
-      position: relative;
-      border-radius: 18px;
-      padding: 28px 24px;
-      background: rgba(8, 8, 10, 0.78);
-      border: 1px dashed rgba(212, 175, 55, 0.42);
-      overflow: hidden;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .mystery-games-box:hover {
-      border-color: var(--gold-1);
-      background: rgba(14, 12, 9, 0.88);
-    }
-
-    .blurred-games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      filter: blur(7px);
-      opacity: 0.35;
-      user-select: none;
-      pointer-events: none;
-    }
-
-    .blurred-game-pill {
-      height: 52px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.4), rgba(255, 243, 196, 0.12));
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-
-    .mystery-center-lock {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      background: radial-gradient(circle, rgba(7, 7, 10, 0.78) 0%, rgba(7, 7, 10, 0.45) 100%);
-    }
-
-    .lock-badge-circle {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(153, 116, 22, 0.12));
-      border: 1px solid rgba(212, 175, 55, 0.55);
-      color: var(--gold-1);
-      margin-bottom: 12px;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
-    }
-
-    .mystery-lock-heading {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--gold-1);
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-
-    .mystery-lock-sub {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      max-width: 480px;
-    }
-
-    /* Event Insights & Evening Timeline */
-    .timeline-card {
-      padding: 34px 32px;
-    }
-
-    .timeline-table-wrap {
-      overflow-x: auto;
-    }
-
-    .timeline-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    .timeline-table th,
-    .timeline-table td {
-      padding: 15px 18px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
-    }
-
-    .timeline-table th {
-      font-family: 'Cinzel', serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-2);
-      background: rgba(212, 175, 55, 0.06);
-    }
-
-    .timeline-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .timeline-table tr:hover td {
-      background: rgba(212, 175, 55, 0.05);
-    }
-
-    .seq-badge {
-      display: inline-grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--gold-1);
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-    }
-
-    .timeline-activity {
-      font-weight: 600;
-      color: var(--text-main);
-      font-size: 0.96rem;
-    }
-
-    /* Memory Vault Section */
-    .vault-card {
-      padding: 44px 32px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(22, 18, 12, 0.84), rgba(10, 9, 8, 0.9));
-    }
-
-    .vault-icon-ring {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent 70%);
-      color: var(--gold-1);
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.22);
-    }
-
-    .vault-card h2 {
-      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
-      margin-bottom: 10px;
-    }
-
-    .vault-card p {
-      max-width: 580px;
-      margin: 0 auto 26px;
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    .vault-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 32px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-2);
-      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
-      color: #090806;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.3);
-      transition: var(--transition);
-    }
-
-    .vault-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.5);
-      filter: brightness(1.08);
-    }
-
-    .vault-message {
-      max-width: 440px;
-      margin: 0 auto;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transform: translateY(8px);
-      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .vault-message.revealed {
-      max-height: 140px;
-      opacity: 1;
-      margin-top: 22px;
-      transform: translateY(0);
-    }
-
-    .vault-message-inner {
-      padding: 14px 22px;
-      border-radius: 14px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(255, 243, 196, 0.45);
-      color: var(--gold-1);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.18);
-    }
-
-    /* ==================== LAST YEAR MOMENTS CAROUSEL ==================== */
-    .carousel-shell {
-      padding: 28px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .carousel-stage {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      max-height: 520px;
-      width: 100%;
-      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.12), rgba(10, 9, 7, 0.95));
-      border: 1px solid rgba(212, 175, 55, 0.28);
-    }
-
-    .carousel-track {
-      display: flex;
-      height: 100%;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .carousel-slide {
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .slide-fallback {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.18), rgba(9, 8, 6, 0.96));
-    }
-
-    .slide-fallback.show {
-      display: flex;
-    }
-
-    .slide-fallback .frame-badge {
-      font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--gold-1);
-      letter-spacing: 0.12em;
-      margin-bottom: 8px;
-    }
-
-    .slide-fallback .frame-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      max-width: 420px;
-    }
-
-    .carousel-caption-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 22px 24px;
-      background: linear-gradient(to top, rgba(5, 5, 7, 0.92), rgba(5, 5, 7, 0.55) 65%, transparent);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      z-index: 2;
-    }
-
-    .carousel-caption-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.05rem;
-      color: var(--gold-1);
-    }
-
-    .carousel-caption-sub {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 18px;
-      gap: 16px;
-    }
-
-    .carousel-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: rgba(212, 175, 55, 0.1);
-      color: var(--gold-1);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: var(--transition);
-      flex-shrink: 0;
-    }
-
-    .carousel-btn:hover {
-      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
-      color: #090806;
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
-    }
-
-    .carousel-dots {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      max-height: 44px;
-      overflow-y: auto;
-      padding: 2px 6px;
-    }
-
-    .carousel-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.6);
-      background: transparent;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .carousel-dot.active {
-      width: 22px;
-      background: linear-gradient(90deg, var(--gold-1), var(--gold-2));
-      border-color: var(--gold-1);
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 36px;
-      padding: 36px 0 44px;
-      border-top: 1px solid rgba(212, 175, 55, 0.18);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
-
-    .footer-logo {
-      font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      margin-bottom: 6px;
-    }
-
-    /* Scroll Reveal Utility */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s ease, transform 0.75s ease;
-    }
-
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive Adjustments */
-    @media (max-width: 900px) {
-      .nav-links {
-        display: none;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .countdown-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .welcome-card,
-      .games-card,
-      .timeline-card,
-      .feature-panel {
-        padding: 24px 20px;
-      }
-      .ring-wrapper {
-        width: 205px;
-        height: 205px;
-      }
-      .carousel-shell {
-        padding: 16px;
-      }
-      .carousel-stage {
-        aspect-ratio: 4 / 3;
-      }
-      .carousel-caption-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 16px;
-      }
-    }
-  </style>
-</head>
-<body class="no-scroll">
-
-  <!-- Ambient Floating Gold Particles -->
-  <canvas id="particles-canvas"></canvas>
-
-  <!-- ==================== SPLASH SCREEN ==================== -->
-  <div id="splash-screen" role="dialog" aria-label="MILAN 2K26 Welcome Splash">
-    <div class="ring-wrapper">
-      <div class="rotating-ring"></div>
-      <div class="splash-logo">
-        <span class="title gold-text">MILAN</span>
-        <span class="year gold-text">2K26</span>
-        <span class="sub">Together We Celebrate</span>
-      </div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akhil &amp; Pooja (#KhilJa) — Wedding Invitation | 28 January 2027</title>
+    <meta name="description" content="With the divine blessings of Lord Ganesha and our beloved family deities, we cordially invite you to the wedding celebrations of Akhil & Pooja (#KhilJa) on Thursday, 28 January 2027.">
+
+    <!-- Google Fonts: Noto Serif Gujarati, Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: {
+                            DEFAULT: '#4E0D18',
+                            dark: '#2F060D',
+                            light: '#6B1423',
+                            soft: '#7E1B2C',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#EED278',
+                            pale: '#F8EBC0',
+                            dark: '#967416',
+                        },
+                        ivory: {
+                            DEFAULT: '#FAF5EC',
+                            warm: '#F2E9D8',
+                            card: '#FFFDF8',
+                        },
+                        ink: '#290C12',
+                    },
+                    fontFamily: {
+                        editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        gujarati: ['"Noto Serif Gujarati"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --scroll-progress: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #FAF5EC;
+            color: #290C12;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Dedicated Royal Crimson & Antique Gold Silk Backdrop */
+        .royal-crimson-bg {
+            background-color: #4E0D18;
+            background-image:
+                radial-gradient(circle at 50% 18%, rgba(238, 210, 120, 0.16), transparent 60%),
+                radial-gradient(rgba(238, 210, 120, 0.14) 1px, transparent 1px),
+                radial-gradient(rgba(212, 175, 55, 0.08) 1px, #4E0D18 1px);
+            background-size: 100% 100%, 44px 44px, 22px 22px;
+            background-position: 0 0, 0 0, 11px 11px;
+        }
+
+        .ivory-silk-bg {
+            background-color: #FAF5EC;
+            background-image:
+                radial-gradient(rgba(212, 175, 55, 0.13) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Gold Foil Typography */
+        .gold-foil {
+            background: linear-gradient(125deg, #F8EBC0 0%, #EED278 35%, #D4AF37 68%, #F8EBC0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Ornate Card & Arch Frames */
+        .royal-card {
+            background: #FFFDF8;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 16px 40px -14px rgba(47, 6, 13, 0.12), inset 0 0 0 1px rgba(255, 253, 248, 0.8);
+        }
+
+        .arch-mask {
+            border-top-left-radius: 999px;
+            border-top-right-radius: 999px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+        }
+
+        /* Top Scroll Progress Bar */
+        #scroll-progress-bar {
+            transform: scaleX(var(--scroll-progress));
+            transform-origin: left center;
+            transition: transform 0.08s linear;
+        }
+
+        /* Scroll-Linked Editorial Typography Shifts */
+        .scroll-tracking {
+            letter-spacing: calc(0.06em + var(--scroll-progress) * 0.14em);
+            transition: letter-spacing 0.15s ease-out;
+        }
+
+        /* Line / Block Scroll Reveal */
+        .editorial-reveal {
+            opacity: 0;
+            transform: translateY(28px) scale(0.985);
+            transition: opacity 0.9s cubic-bezier(0.19, 1, 0.22, 1), transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .editorial-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Gentle Ken Burns Motion for Portraits */
+        @keyframes portraitDrift {
+            0% { transform: scale(1) translate3d(0, 0, 0); }
+            50% { transform: scale(1.065) translate3d(0, -1.5%, 0); }
+            100% { transform: scale(1) translate3d(0, 0, 0); }
+        }
+        .portrait-motion {
+            animation: portraitDrift 19s ease-in-out infinite;
+        }
+
+        /* Mandala Rotation & SVG Stroke Draw */
+        @keyframes mandalaSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .mandala-spin {
+            animation: mandalaSpin 75s linear infinite;
+        }
+
+        @keyframes strokeDraw {
+            0% { stroke-dashoffset: 620; opacity: 0.25; }
+            50% { stroke-dashoffset: 180; opacity: 0.95; }
+            100% { stroke-dashoffset: 0; opacity: 0.85; }
+        }
+        .arch-stroke-anim {
+            stroke-dasharray: 620;
+            stroke-dashoffset: 620;
+            animation: strokeDraw 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Preloader Name Glide & Transformation into #KhilJa */
+        @keyframes akhilGlide {
+            0% { opacity: 0; transform: translateX(-44px) scale(0.94); }
+            38% { opacity: 1; transform: translateX(0px) scale(1); }
+            72% { opacity: 1; transform: translateX(10px) scale(0.96); }
+            100% { opacity: 0; transform: translateX(28px) scale(0.82); }
+        }
+
+        @keyframes poojaGlide {
+            0% { opacity: 0; transform: translateX(44px) scale(0.94); }
+            38% { opacity: 1; transform: translateX(0px) scale(1); }
+            72% { opacity: 1; transform: translateX(-10px) scale(0.96); }
+            100% { opacity: 0; transform: translateX(-28px) scale(0.82); }
+        }
+
+        @keyframes bridgePulse {
+            0%, 20% { opacity: 0; transform: scale(0.5); }
+            45%, 70% { opacity: 1; transform: scale(1.15); }
+            100% { opacity: 0; transform: scale(0.6); }
+        }
+
+        @keyframes khiljaTransform {
+            0%, 62% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.86);
+                letter-spacing: 0.04em;
+            }
+            82% {
+                opacity: 1;
+                transform: translateY(0px) scale(1.05);
+                letter-spacing: 0.12em;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0px) scale(1);
+                letter-spacing: 0.09em;
+            }
+        }
+
+        @keyframes diyaGlow {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(238, 210, 120, 0.45)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 16px rgba(238, 210, 120, 0.9)); transform: scale(1.06); }
+        }
+
+        @keyframes toranSway {
+            0%, 100% { transform: rotate(-1.5deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+
+        .anim-akhil {
+            animation: akhilGlide 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .anim-pooja {
+            animation: poojaGlide 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .anim-bridge {
+            animation: bridgePulse 3.6s ease-in-out forwards;
+        }
+        .anim-khilja {
+            animation: khiljaTransform 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .diya-flame-anim {
+            animation: diyaGlow 2.4s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        .toran-sway {
+            animation: toranSway 4.2s ease-in-out infinite;
+            transform-origin: top center;
+        }
+
+        /* Subtle Shimmer on Photo Cards */
+        .shimmer-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(248, 235, 192, 0.25), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.95s ease;
+            pointer-events: none;
+        }
+        .shimmer-card:hover::after {
+            left: 145%;
+        }
+
+        /* Music Equalizer Bars */
+        @keyframes eqBar {
+            0%, 100% { height: 6px; }
+            50% { height: 18px; }
+        }
+        .eq-bar-1 { animation: eqBar 0.9s ease-in-out infinite; }
+        .eq-bar-2 { animation: eqBar 0.65s ease-in-out 0.15s infinite; }
+        .eq-bar-3 { animation: eqBar 1.05s ease-in-out 0.3s infinite; }
+        .music-paused .eq-bar {
+            animation: none;
+            height: 5px;
+    <!-- ROYAL PRE-LOADER (#KhilJa Animation — Auto-Transitions onto Invitation) -->
+    <div id="royal-preloader" class="fixed inset-0 z-50 royal-crimson-bg flex flex-col items-center justify-center px-4 py-8 transition-all duration-1000 ease-in-out overflow-hidden">
+        <!-- Top Ceremonial Toran / Garland Accent -->
+        <div class="pointer-events-none fixed top-0 inset-x-0 flex justify-center opacity-45 toran-sway">
+            <svg class="w-full max-w-2xl h-16 text-gold-light" viewBox="0 0 600 70" fill="none" stroke="currentColor">
+                <path d="M0 8 Q150 48 300 18 Q450 48 600 8" stroke-width="1.2"/>
+                <circle cx="90" cy="24" r="5" fill="currentColor" opacity="0.65"/>
+                <circle cx="150" cy="31" r="6.5" fill="currentColor" opacity="0.8"/>
+                <circle cx="210" cy="28" r="5" fill="currentColor" opacity="0.65"/>
+                <circle cx="300" cy="18" r="7.5" fill="currentColor" opacity="0.9"/>
+                <circle cx="390" cy="28" r="5" fill="currentColor" opacity="0.65"/>
+                <circle cx="450" cy="31" r="6.5" fill="currentColor" opacity="0.8"/>
+                <circle cx="510" cy="24" r="5" fill="currentColor" opacity="0.65"/>
+            </svg>
+        </div>
+
+        <!-- Rotating Gold Mandala -->
+        <div class="pointer-events-none fixed inset-0 flex items-center justify-center opacity-20">
+            <svg class="w-[380px] h-[380px] sm:w-[600px] sm:h-[600px] text-gold-light mandala-spin" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+                <circle cx="100" cy="100" r="95" stroke-width="0.7" stroke-dasharray="3 3"/>
+                <circle cx="100" cy="100" r="80" stroke-width="0.9"/>
+                <circle cx="100" cy="100" r="63" stroke-width="0.6" stroke-dasharray="2 3"/>
+                <circle cx="100" cy="100" r="45" stroke-width="0.9"/>
+                <path d="M100 5 L106 32 L100 54 L94 32 Z M100 195 L106 168 L100 146 L94 168 Z M5 100 L32 106 L54 100 L32 94 Z M195 100 L168 106 L146 100 L168 94 Z" stroke-width="0.7"/>
+                <path d="M33.5 33.5 L55 48 L66.5 66.5 L48 55 Z M166.5 166.5 L145 152 L133.5 133.5 L152 145 Z M166.5 33.5 L152 55 L133.5 66.5 L145 48 Z M33.5 166.5 L48 145 L66.5 133.5 L55 152 Z" stroke-width="0.7"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 text-center max-w-xl mx-auto">
+            <!-- Auspicious Diya Motif -->
+            <div class="flex justify-center mb-2">
+                <svg class="w-10 h-10 text-gold-light diya-flame-anim" viewBox="0 0 48 48" fill="none" stroke="currentColor">
+                    <path d="M24 5 C28 11 28 16 24 20 C20 16 20 11 24 5 Z" fill="currentColor" stroke="none"/>
+                    <path d="M10 26 Q24 34 38 26 Q35 37 24 38 Q13 37 10 26 Z" stroke-width="1.6" fill="currentColor" fill-opacity="0.2"/>
+                    <path d="M18 38 L30 38" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- Sacred Gujarati Invocation -->
+            <p class="font-gujarati text-gold-light text-sm sm:text-base tracking-wide mb-5">
+                ॥ શ્રી ગણેશાય નમઃ ॥
+            </p>
+
+            <!-- Animated Gold Arch Frame around Akhil + Pooja -> #KhilJa (Shown Once During Load) -->
+            <div class="relative mx-auto w-72 sm:w-96 pt-8 pb-6 px-4">
+                <svg class="pointer-events-none absolute inset-0 w-full h-full text-gold-light" viewBox="0 0 360 220" fill="none" stroke="currentColor" preserveAspectRatio="none">
+                    <path class="arch-stroke-anim" d="M24 212 L24 105 C24 44 94 12 180 12 C266 12 336 44 336 105 L336 212" stroke-width="1.6"/>
+                    <path class="arch-stroke-anim" d="M34 212 L34 108 C34 54 98 24 180 24 C262 24 326 54 326 108 L326 212" stroke-width="0.7" stroke-dasharray="4 4"/>
+                </svg>
+
+                <!-- Merging Names & #KhilJa Stage -->
+                <div class="relative h-28 sm:h-32 flex items-center justify-center">
+                    <!-- Akhil + Pooja Gliding Together -->
+                    <div class="absolute inset-0 flex items-center justify-center gap-3 sm:gap-5">
+                        <span class="font-script text-4xl sm:text-6xl text-gold-pale anim-akhil">Akhil</span>
+                        <span class="font-editorial italic text-xl sm:text-2xl text-gold anim-bridge">+</span>
+                        <span class="font-script text-4xl sm:text-6xl text-gold-pale anim-pooja">Pooja</span>
+                    </div>
+
+                    <!-- Transformed Hashtag #KhilJa -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center anim-khilja">
+                        <span class="font-editorial text-4xl sm:text-5xl font-bold gold-foil">
+                            #KhilJa
+                        </span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-gold-pale/90 mt-1">
+                            Akhil + Pooja
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ornamental Divider -->
+            <div class="mt-2 flex items-center justify-center gap-3">
+                <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold"></span>
+                <span class="w-2 h-2 rotate-45 bg-gold-light"></span>
+                <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold"></span>
+            </div>
+
+            <p class="font-editorial italic text-gold-pale text-base sm:text-lg mt-3">
+                Thursday, 28 January 2027
+            </p>
+        </div>
     </div>
-    <p class="splash-org">DTAG &amp; SEG CMT | CEEF Pune</p>
-    <button id="enter-site-btn" class="enter-btn">Enter The Gala</button>
-  </div>
 
-  <!-- ==================== MAIN LANDING PAGE ==================== -->
-  <div id="main-site">
-    <!-- Sticky Header -->
-    <header class="navbar">
-      <div class="container nav-inner">
-        <a href="#top" class="brand-badge">
-          <div class="brand-crest">M26</div>
-          <div class="brand-text-wrap">
-            <span class="brand-title gold-text">MILAN 2K26</span>
-            <span class="brand-sub">DTAG &amp; SEG CMT | CEEF Pune</span>
-          </div>
-        </a>
+    <!-- Ambient Shimmer Canvas -->
+    <canvas id="shimmer-canvas" class="pointer-events-none fixed inset-0 z-30 w-full h-full"></canvas>
 
-        <nav aria-label="Primary Navigation">
-          <ul class="nav-links">
-            <li><a href="#welcome">Welcome</a></li>
-            <li><a href="#highlights">Highlights</a></li>
-            <li><a href="#venue-dress-code">Venue &amp; Dress</a></li>
-            <li><a href="#games-activities">Games &amp; Activities</a></li>
-            <li><a href="#event-insights">Timeline</a></li>
-            <li><a href="#past-highlights">Last Year Moments</a></li>
-          </ul>
-        </nav>
-      </div>
+    <!-- Floating Ambient Wedding Music Button -->
+    <button id="music-toggle-btn" type="button" onclick="toggleWeddingMusic()" aria-label="Toggle Ambient Wedding Music" class="fixed bottom-5 right-5 z-40 music-paused inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-crimson-dark/95 text-gold-light border border-gold/70 shadow-2xl hover:bg-crimson transition-all backdrop-blur-md">
+        <span class="flex items-end gap-[2.5px] h-4 w-4 justify-center" aria-hidden="true">
+            <span class="eq-bar eq-bar-1 w-[3px] rounded-full bg-gold-light"></span>
+            <span class="eq-bar eq-bar-2 w-[3px] rounded-full bg-gold-pale"></span>
+            <span class="eq-bar eq-bar-3 w-[3px] rounded-full bg-gold-light"></span>
+        </span>
+        <span id="music-status-label" class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase">Play Music</span>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div class="bg-crimson-dark text-gold-pale border border-gold/70 px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+            <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-message">Copied</span>
+        </div>
+    </div>
+
+    <!-- CEREMONY MEANING MODAL (Hindi & English) -->
+    <div id="ceremony-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-ceremony-title">
+        <div class="royal-card max-w-lg w-full rounded-2xl overflow-hidden shadow-2xl border-2 border-gold/70">
+            <div class="royal-crimson-bg px-6 py-4 flex items-center justify-between border-b border-gold/50">
+                <div>
+                    <span id="modal-ceremony-time" class="text-[11px] uppercase tracking-[0.2em] text-gold-light font-semibold block"></span>
+                    <h3 id="modal-ceremony-title" class="font-editorial text-2xl sm:text-3xl font-bold text-gold-pale"></h3>
+                </div>
+                <button type="button" onclick="closeCeremonyModal()" aria-label="Close ceremony meaning" class="w-9 h-9 rounded-full bg-crimson-dark/80 border border-gold/50 text-gold-light flex items-center justify-center hover:bg-gold hover:text-crimson-dark transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-5 bg-ivory-card">
+                <!-- Hindi Meaning -->
+                <div class="p-4 rounded-xl bg-ivory-warm/90 border border-gold/40">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold-dark">हिंदी अर्थ (Hindi Meaning)</span>
+                        <span class="font-gujarati text-xs text-crimson font-semibold">परंपरा</span>
+                    </div>
+                    <p id="modal-hindi-meaning" class="font-gujarati text-sm sm:text-base text-ink leading-relaxed"></p>
+                </div>
+
+                <!-- English Meaning -->
+                <div class="p-4 rounded-xl bg-ivory/80 border border-gold/35">
+                    <span class="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold-dark block mb-1.5">English Meaning &amp; Significance</span>
+                    <p id="modal-english-meaning" class="font-editorial text-lg sm:text-xl text-ink leading-relaxed"></p>
+                </div>
+
+                <div class="pt-1 flex justify-end">
+                    <button type="button" onclick="closeCeremonyModal()" class="px-6 py-2.5 rounded-full bg-crimson text-gold-pale text-xs font-semibold uppercase tracking-[0.16em] hover:bg-crimson-light transition-colors">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="sticky top-0 z-40 bg-crimson-dark/95 backdrop-blur-md border-b border-gold/40 text-ivory shadow-lg">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6">
+            <div class="flex items-center justify-between h-14 sm:h-16">
+                <a href="#top" class="flex items-center gap-2">
+                    <span class="font-editorial text-lg sm:text-2xl font-bold tracking-wider text-gold-light">Akhil &amp; Pooja</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-7 text-xs sm:text-sm font-medium tracking-wide text-gold-pale/90">
+                    <a href="#invitation" class="hover:text-gold-light transition-colors py-2">Invitation</a>
+                    <a href="#couple" class="hover:text-gold-light transition-colors py-2">Couple</a>
+                    <a href="#schedule" class="hover:text-gold-light transition-colors py-2">Celebrations</a>
+                    <a href="#venues" class="hover:text-gold-light transition-colors py-2">Venues</a>
+                    <a href="#reference" class="hover:text-gold-light transition-colors py-2">Reference</a>
+                </div>
+
+                <a href="#schedule" class="px-3.5 py-1.5 rounded-full border border-gold/60 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gold-light hover:bg-gold hover:text-crimson-dark transition-all">
+                    28 Jan 2027
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <header id="top" class="relative royal-crimson-bg text-ivory pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 overflow-hidden border-b-4 border-gold">
+        <!-- Decorative Background Mandala -->
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-10">
+            <svg class="w-[520px] h-[520px] sm:w-[760px] sm:h-[760px] text-gold mandala-spin" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+                <circle cx="100" cy="100" r="95" stroke-width="0.6" stroke-dasharray="3 3"/>
+                <circle cx="100" cy="100" r="82" stroke-width="0.8"/>
+                <circle cx="100" cy="100" r="66" stroke-width="0.5" stroke-dasharray="2 3"/>
+                <circle cx="100" cy="100" r="50" stroke-width="0.8"/>
+                <path d="M100 5 L105 30 L100 55 L95 30 Z M100 195 L105 170 L100 145 L95 170 Z M5 100 L30 105 L55 100 L30 95 Z M195 100 L170 105 L145 100 L170 95 Z" stroke-width="0.6"/>
+            </svg>
+        </div>
+
+        <div class="max-w-5xl mx-auto relative z-10 text-center">
+            <!-- Sacred Invocations in Noto Serif Gujarati -->
+            <div class="font-gujarati text-gold-light text-sm sm:text-base md:text-lg tracking-wide flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mb-5">
+                <span>॥ શ્રી ગણેશાય નમઃ ॥</span>
+                <span class="text-gold/60 hidden sm:inline">|</span>
+                <span>॥ શ્રી મા ॥</span>
+                <span class="text-gold/60 hidden sm:inline">|</span>
+                <span>॥ જય શ્રી અંબે માં ॥</span>
+            </div>
+
+            <!-- Main Couple Display with Scroll-Linked Tracking -->
+            <h1 class="font-editorial text-5xl sm:text-7xl md:text-8xl font-bold gold-foil scroll-tracking leading-none py-2">
+                Akhil <span class="font-script font-normal text-4xl sm:text-6xl md:text-7xl text-gold-light mx-1">&amp;</span> Pooja
+            </h1>
+
+            <!-- Tagline -->
+            <p class="font-editorial italic text-xl sm:text-2xl md:text-3xl text-gold-pale mt-2 mb-7">
+                A Celebration of Love, Tradition &amp; Togetherness
+            </p>
+
+            <!-- Hero Couple Portrait (image/couple.jpeg) -->
+            <div class="max-w-xs sm:max-w-sm mx-auto mb-8">
+                <div class="p-2 rounded-t-[999px] rounded-b-[28px] bg-gradient-to-b from-gold-light via-gold to-gold-dark shadow-2xl">
+                    <div class="relative aspect-[4/5] w-full arch-mask overflow-hidden bg-crimson-dark shimmer-card group">
+                        <img
+                            src="image/couple.jpeg"
+                            alt="Akhil and Pooja"
+                            class="w-full h-full object-cover portrait-motion transition-transform duration-700 group-hover:scale-105"
+                            onerror="handleImageFallback(this, 'image/couple.jpeg', 'Akhil & Pooja')"
+                        >
+                        <div class="pointer-events-none absolute inset-2 arch-mask border border-gold-pale/40"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date Pill -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-crimson-dark/85 border border-gold/55 rounded-full px-5 py-2.5 text-xs sm:text-sm text-gold-pale shadow-md mb-8">
+                <span class="font-semibold text-gold-light">Thursday, 28 January 2027</span>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <div class="max-w-lg mx-auto mb-9">
+                <p class="uppercase tracking-[0.22em] text-[10px] sm:text-xs text-gold-pale/80 mb-3">Auspicious Countdown To 28 January 2027</p>
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
+                    <div class="bg-crimson-dark/85 border border-gold/50 rounded-xl py-3 px-2 backdrop-blur-xs">
+                        <div id="cd-days" class="font-editorial text-2xl sm:text-4xl font-bold text-gold-light">000</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-gold-pale/80 mt-0.5">Days</div>
+                    </div>
+                    <div class="bg-crimson-dark/85 border border-gold/50 rounded-xl py-3 px-2 backdrop-blur-xs">
+                        <div id="cd-hours" class="font-editorial text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-gold-pale/80 mt-0.5">Hours</div>
+                    </div>
+                    <div class="bg-crimson-dark/85 border border-gold/50 rounded-xl py-3 px-2 backdrop-blur-xs">
+                        <div id="cd-minutes" class="font-editorial text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-gold-pale/80 mt-0.5">Minutes</div>
+                    </div>
+                    <div class="bg-crimson-dark/85 border border-gold/50 rounded-xl py-3 px-2 backdrop-blur-xs">
+                        <div id="cd-seconds" class="font-editorial text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-gold-pale/80 mt-0.5">Seconds</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <a href="#schedule" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-gold to-gold-light text-crimson-dark font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-lg hover:brightness-105 transition-all">
+                    View Celebrations
+                </a>
+                <a href="#venues" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-crimson-dark/80 border border-gold/60 text-gold-pale font-medium text-xs sm:text-sm uppercase tracking-[0.16em] hover:bg-crimson-dark transition-all">
+                    Venues &amp; Routes
+                </a>
+            </div>
+        </div>
     </header>
 
-    <main id="top">
-      <!-- Hero & Live Countdown -->
-      <section class="hero">
-        <div class="container">
-          <div class="hero-emblem" aria-hidden="true">
-            <span class="gold-text">MILAN</span>
-            <span class="gold-text">2K26</span>
-          </div>
+    <!-- 2. MEANINGFUL WEDDING INVITATION & COUPLE SHOWCASE -->
+    <section id="invitation" class="py-16 sm:py-24 px-4 ivory-silk-bg">
+        <div class="max-w-5xl mx-auto">
+            <!-- Asymmetric Editorial Invitation Letter -->
+            <div class="royal-card rounded-3xl p-7 sm:p-12 md:p-14 mb-16 editorial-reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 text-center lg:text-left border-b lg:border-b-0 lg:border-r border-gold/35 pb-6 lg:pb-0 lg:pr-8">
+                        <span class="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold block mb-2">Sacred Blessings</span>
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-crimson leading-snug">
+                            Wedding Invitation
+                        </h2>
+                        <div class="mt-4 flex items-center justify-center lg:justify-start gap-2">
+                            <span class="h-px w-10 bg-gold"></span>
+                            <span class="w-2 h-2 rotate-45 bg-gold-dark"></span>
+                            <span class="h-px w-10 bg-gold"></span>
+                        </div>
+                        <p class="font-editorial italic text-lg text-gold-dark mt-3">
+                            Thursday, 28 January 2027
+                        </p>
+                    </div>
 
-          <div class="eyebrow">DTAG &amp; SEG CMT | CEEF Pune • Year-End Gala</div>
-          <h1 class="gold-text">MILAN 2K26</h1>
-          <p class="hero-tagline">Together We Celebrate</p>
-          <p class="hero-subtitle">
-            An unforgettable evening of camaraderie, milestones, music, and magic as we raise a toast to an extraordinary year together.
-          </p>
+                    <div class="lg:col-span-8 space-y-4">
+                        <p class="font-editorial text-xl sm:text-2xl text-ink leading-relaxed">
+                            With the divine blessings of <strong class="font-semibold text-crimson">Lord Ganesha</strong>, our beloved <strong class="font-semibold text-crimson">family deities</strong>, and the blessings of our <strong class="font-semibold text-crimson">elders</strong>, we cordially invite you and your family to grace the auspicious wedding celebrations of
+                        </p>
+                        <p class="font-script text-4xl sm:text-5xl text-crimson py-1">
+                            Akhil &amp; Pooja
+                        </p>
+                        <p class="font-editorial text-lg sm:text-xl text-ink/90 leading-relaxed">
+                            We request the honour of your gracious presence and heartfelt blessings as the couple begins their sacred and joyful journey of togetherness.
+                        </p>
+                    </div>
+                </div>
+            </div>
 
-          <!-- Countdown Timer -->
-          <div class="glass countdown-box">
-            <div class="countdown-label">Countdown to Curtain Rise</div>
-            <div class="countdown-grid" id="countdown-grid">
-              <div class="time-unit">
-                <span class="time-num" id="cd-days">00</span>
-                <span class="time-label">Days</span>
-              </div>
-              <div class="time-unit">
-                <span class="time-num" id="cd-hours">00</span>
-                <span class="time-label">Hours</span>
-              </div>
-              <div class="time-unit">
-                <span class="time-num" id="cd-minutes">00</span>
-                <span class="time-label">Minutes</span>
-              </div>
-              <div class="time-unit">
-                <span class="time-num" id="cd-seconds">00</span>
-                <span class="time-label">Seconds</span>
-              </div>
-            </div>
-          </div>
+            <!-- Bride & Groom Portraits (image/akhil.jpeg and image/pooja.jpeg) -->
+            <div id="couple" class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-stretch">
+                <!-- Groom: Akhil -->
+                <article class="royal-card rounded-3xl p-6 sm:p-9 text-center flex flex-col items-center editorial-reveal">
+                    <div class="w-48 sm:w-56 aspect-[4/5] arch-mask overflow-hidden border-2 border-gold/75 shadow-xl bg-ivory-warm shimmer-card group mb-6">
+                        <img
+                            src="image/akhil.jpeg"
+                            alt="Akhil — Son of Shri Jashvantbhai Parsottambhai Patel and Smt. Bharatiben Jashvantbhai Patel"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onerror="handleImageFallback(this, 'image/akhil.jpeg', 'Akhil Portrait')"
+                        >
+                    </div>
+                    <span class="text-[11px] uppercase tracking-[0.24em] font-semibold text-gold-dark">The Groom</span>
+                    <h3 class="font-editorial text-3xl sm:text-4xl font-bold text-crimson mt-1 mb-3">Akhil</h3>
+                    <div class="h-px w-16 bg-gold/50 mx-auto mb-3.5"></div>
+                    <p class="text-xs uppercase tracking-widest text-ink/60 mb-1">Son of</p>
+                    <p class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
+                        Shri Jashvantbhai Parsottambhai Patel
+                    </p>
+                    <p class="font-editorial italic text-base text-gold-dark my-0.5">and</p>
+                    <p class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
+                        Smt. Bharatiben Jashvantbhai Patel
+                    </p>
+                </article>
 
-          <!-- Event Details Strip -->
-          <div class="event-meta-strip">
-            <div class="meta-pill">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span>Friday, 11 December 2026</span>
+                <!-- Bride: Dr. Pooja -->
+                <article class="royal-card rounded-3xl p-6 sm:p-9 text-center flex flex-col items-center editorial-reveal">
+                    <div class="w-48 sm:w-56 aspect-[4/5] arch-mask overflow-hidden border-2 border-gold/75 shadow-xl bg-ivory-warm shimmer-card group mb-6">
+                        <img
+                            src="image/pooja.jpeg"
+                            alt="Dr. Pooja — Daughter of Dr. Pareshbhai Chaturbhai Patel and Smt. Parulben Pareshbhai Patel"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onerror="handleImageFallback(this, 'image/pooja.jpeg', 'Dr. Pooja Portrait')"
+                        >
+                    </div>
+                    <span class="text-[11px] uppercase tracking-[0.24em] font-semibold text-gold-dark">The Bride</span>
+                    <h3 class="font-editorial text-3xl sm:text-4xl font-bold text-crimson mt-1 mb-3">Dr. Pooja</h3>
+                    <div class="h-px w-16 bg-gold/50 mx-auto mb-3.5"></div>
+                    <p class="text-xs uppercase tracking-widest text-ink/60 mb-1">Daughter of</p>
+                    <p class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
+                        Dr. Pareshbhai Chaturbhai Patel
+                    </p>
+                    <p class="font-editorial italic text-base text-gold-dark my-0.5">and</p>
+                    <p class="font-editorial text-xl sm:text-2xl font-semibold text-ink">
+                        Smt. Parulben Pareshbhai Patel
+                    </p>
+                </article>
             </div>
-            <div class="meta-pill">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span>6:00 PM Onwards</span>
-            </div>
-            <a
-              href="https://maps.app.goo.gl/Wk79rAsadXHZjeSv9"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="meta-pill"
-              title="Open Stone House Wakad on Google Maps"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Stone House, Wakad • Map</span>
-            </a>
-            <div class="meta-pill">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span>DTAG &amp; SEG CMT | CEEF Pune</span>
-            </div>
-          </div>
         </div>
-      </section>
+    </section>
 
-      <!-- Leadership Welcome Message -->
-      <section id="welcome" class="reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">A Word From Leadership</span>
-            <h2 class="gold-text">Welcome to MILAN 2K26</h2>
-          </div>
+    <!-- 3. WEDDING CELEBRATIONS SCHEDULE WITH HINDI & ENGLISH INFO ICONS -->
+    <section id="schedule" class="py-16 sm:py-24 px-4 bg-ivory-warm border-y border-gold/35">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12 editorial-reveal">
+                <span class="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold block mb-2">Sacred Traditions</span>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-crimson scroll-tracking">Wedding Celebrations</h2>
+            </div>
 
-          <div class="glass welcome-card">
-            <p class="welcome-quote">
-              “Every milestone we achieved this year carries the unmistakable signature of your passion, resilience, and collaborative spirit. <strong>MILAN 2K26 – Together We Celebrate</strong> is our moment to pause, step away from our daily sprints, and honor the people who make DTAG &amp; SEG CMT | CEEF Pune truly exceptional. Come ready to reconnect, celebrate our shared victories, and make memories that will carry us into the new year.”
+            <!-- WEDNESDAY, 27 JANUARY 2027 -->
+            <div class="mb-12 editorial-reveal">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="bg-crimson text-gold-light px-4 py-1.5 rounded-full font-editorial text-lg sm:text-xl font-semibold shadow-sm">
+                        Wednesday, 27 January 2027
+                    </span>
+                    <div class="h-px flex-1 bg-gold/45"></div>
+                </div>
+
+                <!-- 5:00 PM – Ganesh Sthapna -->
+                <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
+                            <span class="block font-editorial text-lg sm:text-xl font-bold text-crimson leading-none">5:00 PM</span>
+                            <span class="block text-[10px] uppercase tracking-wider text-gold-dark font-semibold mt-1">Evening</span>
+                        </div>
+                        <div>
+                            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson leading-tight">Ganesh Sthapna</h3>
+                            <p class="text-sm sm:text-base text-ink/85 mt-1 font-medium">
+                                Venue: Indraprastha, Vanoda
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openCeremonyInfo('ganesh-sthapna')" aria-label="Meaning of Ganesh Sthapna in Hindi and English" class="shrink-0 w-9 h-9 rounded-full border border-crimson/40 bg-ivory text-crimson hover:bg-crimson hover:text-gold-light transition-colors flex items-center justify-center font-editorial italic font-bold text-lg shadow-xs">
+                        i
+                    </button>
+                </div>
+            </div>
+
+            <!-- THURSDAY, 28 JANUARY 2027 -->
+            <div class="editorial-reveal">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="bg-crimson text-gold-light px-4 py-1.5 rounded-full font-editorial text-lg sm:text-xl font-semibold shadow-sm">
+                        Thursday, 28 January 2027
+                    </span>
+                    <div class="h-px flex-1 bg-gold/45"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- 9:00 AM – Mandap Muhurat -->
+                    <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
+                                <span class="block font-editorial text-lg sm:text-xl font-bold text-crimson leading-none">9:00 AM</span>
+                                <span class="block text-[10px] uppercase tracking-wider text-gold-dark font-semibold mt-1">Morning</span>
+                            </div>
+                            <div>
+                                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson leading-tight">Mandap Muhurat</h3>
+                                <p class="text-sm sm:text-base text-ink/85 mt-1 font-medium">
+                                    Venue: Indraprastha, Vanoda
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openCeremonyInfo('mandap-muhurat')" aria-label="Meaning of Mandap Muhurat in Hindi and English" class="shrink-0 w-9 h-9 rounded-full border border-crimson/40 bg-ivory text-crimson hover:bg-crimson hover:text-gold-light transition-colors flex items-center justify-center font-editorial italic font-bold text-lg shadow-xs">
+                            i
+                        </button>
+                    </div>
+
+                    <!-- 11:00 AM – Bhojan Samarambh -->
+                    <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
+                                <span class="block font-editorial text-lg sm:text-xl font-bold text-crimson leading-none">11:00 AM</span>
+                                <span class="block text-[10px] uppercase tracking-wider text-gold-dark font-semibold mt-1">Morning</span>
+                            </div>
+                            <div>
+                                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson leading-tight">Bhojan Samarambh</h3>
+                                <p class="text-sm sm:text-base text-ink/85 mt-1 font-medium">
+                                    Venue: Indraprastha, Vanoda
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openCeremonyInfo('bhojan-samarambh')" aria-label="Meaning of Bhojan Samarambh in Hindi and English" class="shrink-0 w-9 h-9 rounded-full border border-crimson/40 bg-ivory text-crimson hover:bg-crimson hover:text-gold-light transition-colors flex items-center justify-center font-editorial italic font-bold text-lg shadow-xs">
+                            i
+                        </button>
+                    </div>
+
+                    <!-- 12:30 PM – Grahshanti -->
+                    <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
+                                <span class="block font-editorial text-lg sm:text-xl font-bold text-crimson leading-none">12:30 PM</span>
+                                <span class="block text-[10px] uppercase tracking-wider text-gold-dark font-semibold mt-1">Afternoon</span>
+                            </div>
+                            <div>
+                                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson leading-tight">Grahshanti</h3>
+                                <p class="text-sm sm:text-base text-ink/85 mt-1 font-medium">
+                                    Venue: Indraprastha, Vanoda
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openCeremonyInfo('grahshanti')" aria-label="Meaning of Grahshanti in Hindi and English" class="shrink-0 w-9 h-9 rounded-full border border-crimson/40 bg-ivory text-crimson hover:bg-crimson hover:text-gold-light transition-colors flex items-center justify-center font-editorial italic font-bold text-lg shadow-xs">
+                            i
+                        </button>
+                    </div>
+
+                    <!-- 3:15 PM – Varghodo -->
+                    <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
+                                <span class="block font-editorial text-lg sm:text-xl font-bold text-crimson leading-none">3:15 PM</span>
+                                <span class="block text-[10px] uppercase tracking-wider text-gold-dark font-semibold mt-1">Afternoon</span>
+                            </div>
+                            <div>
+                                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson leading-tight">Varghodo</h3>
+                                <p class="text-sm sm:text-base text-ink/85 mt-1 font-medium">
+                                    Venue: Indraprastha, Vanoda
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openCeremonyInfo('varghodo')" aria-label="Meaning of Varghodo in Hindi and English" class="shrink-0 w-9 h-9 rounded-full border border-crimson/40 bg-ivory text-crimson hover:bg-crimson hover:text-gold-light transition-colors flex items-center justify-center font-editorial italic font-bold text-lg shadow-xs">
+                            i
+                        </button>
+                    </div>
+
+                    <!-- 6:30 PM – Jan Prasthan -->
+                    <div class="royal-card rounded-2xl p-5 sm:p-6 flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="shrink-0 bg-crimson/10 border border-gold/45 rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
+                                <span class="block font-editorial text-lg sm:text-xl font-bold text-crimson leading-none">6:30 PM</span>
+                                <span class="block text-[10px] uppercase tracking-wider text-gold-dark font-semibold mt-1">Evening</span>
+                            </div>
+                            <div>
+                                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson leading-tight">Jan Prasthan</h3>
+                                <p class="text-sm sm:text-base text-ink/85 mt-1">
+                                    The groom's procession departs from Vanoda towards Ridham Party Plot, Baleviya.
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openCeremonyInfo('jan-prasthan')" aria-label="Meaning of Jan Prasthan in Hindi and English" class="shrink-0 w-9 h-9 rounded-full border border-crimson/40 bg-ivory text-crimson hover:bg-crimson hover:text-gold-light transition-colors flex items-center justify-center font-editorial italic font-bold text-lg shadow-xs">
+                            i
+                        </button>
+                    </div>
+
+                    <!-- 9:30 PM – Hast Melap -->
+                    <div class="royal-crimson-bg text-ivory rounded-2xl p-6 sm:p-7 border-2 border-gold shadow-xl flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="shrink-0 bg-gold/20 border border-gold rounded-xl px-3.5 py-2.5 text-center min-w-[96px]">
+                                <span class="block font-editorial text-lg sm:text-xl font-bold text-gold-light leading-none">9:30 PM</span>
+                                <span class="block text-[10px] uppercase tracking-wider text-gold-pale font-semibold mt-1">Muhurat</span>
+                            </div>
+                            <div>
+                                <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-gold-light leading-tight">Hast Melap</h3>
+                                <p class="text-sm sm:text-base text-gold-pale mt-1 font-medium">
+                                    Venue: Ridham Party Plot, Baleviya
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openCeremonyInfo('hast-melap')" aria-label="Meaning of Hast Melap in Hindi and English" class="shrink-0 w-9 h-9 rounded-full border border-gold/70 bg-crimson-dark/80 text-gold-light hover:bg-gold hover:text-crimson-dark transition-colors flex items-center justify-center font-editorial italic font-bold text-lg shadow-xs">
+                            i
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. VENUES SECTION -->
+    <section id="venues" class="py-16 sm:py-24 px-4 ivory-silk-bg">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12 editorial-reveal">
+                <span class="text-[11px] uppercase tracking-[0.26em] text-gold-dark font-semibold block mb-2">Locations &amp; Routes</span>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-crimson scroll-tracking">Wedding Venues</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- VENUE 1 – INDRAPRASTHA -->
+                <div class="royal-card rounded-2xl overflow-hidden flex flex-col justify-between editorial-reveal">
+                    <div>
+                        <div class="royal-crimson-bg px-6 py-4 flex items-center justify-between border-b border-gold/45">
+                            <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Venue 1 – Indraprastha</span>
+                            <span class="text-xs text-gold-pale/90">Vanoda</span>
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <h3 class="font-editorial text-3xl font-bold text-crimson mb-3">Indraprastha</h3>
+                            <p class="font-editorial text-lg sm:text-xl text-ink leading-relaxed mb-3">
+                                27/4, Indraprastha,<br>
+                                Opposite Panchayat House,<br>
+                                At-Po Vanoda, Galteshwar,<br>
+                                Gujarat – 388235.
+                            </p>
+                            <p class="text-sm text-gold-dark font-medium mb-5">
+                                Venue for Ganesh Sthapna and the morning wedding ceremonies.
+                            </p>
+
+                            <div class="rounded-xl overflow-hidden border border-gold/45 h-44 bg-ivory-warm">
+                                <iframe
+                                    title="Map to Venue 1 Indraprastha Vanoda"
+                                    class="w-full h-full border-0"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    src="https://maps.google.com/maps?q=Vanoda,%20Galteshwar,%20Gujarat%20388235&t=&z=14&ie=UTF8&iwloc=&output=embed">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 sm:px-8 sm:pb-8 flex flex-col sm:flex-row gap-3">
+                        <a href="https://www.google.com/maps/search/?api=1&query=27/4+Indraprastha+Opposite+Panchayat+House+Vanoda+Galteshwar+Gujarat+388235" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-crimson text-gold-pale font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-crimson-light transition-colors">
+                            <span>Open in Google Maps</span>
+                        </a>
+                        <button type="button" onclick="copyAddress('27/4, Indraprastha, Opposite Panchayat House, At-Po Vanoda, Galteshwar, Gujarat - 388235.')" class="px-4 py-3 rounded-xl border border-gold/55 text-crimson font-medium text-xs sm:text-sm hover:bg-ivory-warm transition-colors">
+                            Copy Address
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VENUE 2 – RIDHAM PARTY PLOT -->
+                <div class="royal-card rounded-2xl overflow-hidden flex flex-col justify-between editorial-reveal">
+                    <div>
+                        <div class="royal-crimson-bg px-6 py-4 flex items-center justify-between border-b border-gold/45">
+                            <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Venue 2 – Ridham Party Plot</span>
+                            <span class="text-xs text-gold-pale/90">Baleviya</span>
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <h3 class="font-editorial text-3xl font-bold text-crimson mb-3">Ridham Party Plot</h3>
+                            <p class="font-editorial text-lg sm:text-xl text-ink leading-relaxed mb-3">
+                                Ridham Party Plot (Ridham Part Plot),<br>
+                                Indore–Ahmedabad Highway,<br>
+                                Near BPCL Pump, Baleviya,<br>
+                                Sonipur, Gujarat – 388239.
+                            </p>
+                            <p class="text-sm text-gold-dark font-medium mb-5">
+                                Venue for the wedding celebration.
+                            </p>
+
+                            <div class="rounded-xl overflow-hidden border border-gold/45 h-44 bg-ivory-warm">
+                                <iframe
+                                    title="Map to Venue 2 Ridham Party Plot Baleviya"
+                                    class="w-full h-full border-0"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    src="https://maps.google.com/maps?q=Baleviya,%20Sonipur,%20Gujarat%20388239&t=&z=14&ie=UTF8&iwloc=&output=embed">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 sm:px-8 sm:pb-8 flex flex-col sm:flex-row gap-3">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Ridham+Party+Plot+Indore+Ahmedabad+Highway+Near+BPCL+Pump+Baleviya+Sonipur+Gujarat+388239" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-crimson text-gold-pale font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-crimson-light transition-colors">
+                            <span>Open in Google Maps</span>
+                        </a>
+                        <button type="button" onclick="copyAddress('Ridham Party Plot, Indore-Ahmedabad Highway, Near BPCL Pump, Baleviya, Sonipur, Gujarat - 388239.')" class="px-4 py-3 rounded-xl border border-gold/55 text-crimson font-medium text-xs sm:text-sm hover:bg-ivory-warm transition-colors">
+                            Copy Address
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WITH REGARDS & REFERENCE CONTACTS (Travel, Routes & Timings) -->
+    <section id="reference" class="py-16 sm:py-24 px-4 bg-ivory-warm border-t border-gold/35">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-stretch">
+
+                <!-- WITH REGARDS FROM / INDRAPRASTHA FAMILY -->
+                <div class="lg:col-span-5 royal-card rounded-2xl p-7 sm:p-9 text-center flex flex-col justify-center editorial-reveal">
+                    <span class="text-[11px] uppercase tracking-[0.24em] text-gold-dark font-semibold block mb-2">With Regards From</span>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson mb-5">INDRAPRASTHA FAMILY</h2>
+
+                    <div class="flex items-center justify-center gap-2 mb-6">
+                        <span class="h-px w-10 bg-gold"></span>
+                        <span class="w-1.5 h-1.5 rotate-45 bg-gold-dark"></span>
+                        <span class="h-px w-10 bg-gold"></span>
+                    </div>
+
+                    <ul class="space-y-3 font-editorial text-xl sm:text-2xl text-ink">
+                        <li class="text-ink/85">Late Parsottambhai Zaverbhai Patel</li>
+                        <li class="font-semibold text-crimson">Jayantibhai Parsottambhai Patel</li>
+                        <li class="font-semibold text-crimson">Jashvantbhai Parsottambhai Patel</li>
+                    </ul>
+                </div>
+
+                <!-- REFERENCE CONTACTS FOR TRAVEL, ROUTES & TIMINGS -->
+                <div class="lg:col-span-7 royal-card rounded-2xl p-7 sm:p-9 editorial-reveal">
+                    <div class="mb-6">
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-gold-dark font-semibold block mb-1">Reference Contacts</span>
+                        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-crimson">Travel, Routes &amp; Timings Reference</h2>
+                        <p class="text-xs sm:text-sm text-ink/80 mt-1.5 leading-relaxed">
+                            For reference if you are struggling with anything—such as travel, routes, or ceremony timings—you may reach out to:
+                        </p>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <!-- Palak Patel -->
+                        <div class="p-4 rounded-xl bg-ivory border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-editorial text-xl font-bold text-crimson">Palak Patel</h3>
+                                <a href="tel:+918905506799" class="text-sm font-medium text-ink/85 hover:text-crimson">+91 89055 06799</a>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <a href="tel:+918905506799" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-crimson text-gold-pale text-xs font-semibold hover:bg-crimson-light transition-colors text-center">
+                                    Call
+                                </a>
+                                <a href="https://wa.me/918905506799" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg border border-crimson/35 bg-white text-crimson text-xs font-semibold hover:bg-crimson/5 transition-colors text-center">
+                                    WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Neel Patel -->
+                        <div class="p-4 rounded-xl bg-ivory border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-editorial text-xl font-bold text-crimson">Neel Patel</h3>
+                                <a href="tel:+919725370499" class="text-sm font-medium text-ink/85 hover:text-crimson">+91 97253 70499</a>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <a href="tel:+919725370499" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-crimson text-gold-pale text-xs font-semibold hover:bg-crimson-light transition-colors text-center">
+                                    Call
+                                </a>
+                                <a href="https://wa.me/919725370499" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg border border-crimson/35 bg-white text-crimson text-xs font-semibold hover:bg-crimson/5 transition-colors text-center">
+                                    WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Kunal Patel -->
+                        <div class="p-4 rounded-xl bg-ivory border border-gold/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-editorial text-xl font-bold text-crimson">Kunal Patel</h3>
+                                <a href="tel:+919916632826" class="text-sm font-medium text-ink/85 hover:text-crimson">+91 99166 32826</a>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <a href="tel:+919916632826" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-crimson text-gold-pale text-xs font-semibold hover:bg-crimson-light transition-colors text-center">
+                                    Call
+                                </a>
+                                <a href="https://wa.me/919916632826" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg border border-crimson/35 bg-white text-crimson text-xs font-semibold hover:bg-crimson/5 transition-colors text-center">
+                                    WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CLOSING BLESSING & FOOTER -->
+    <footer class="royal-crimson-bg text-ivory py-14 px-4 text-center border-t-4 border-gold">
+        <div class="max-w-2xl mx-auto">
+            <p class="font-editorial italic text-xl sm:text-2xl text-gold-light mb-3">
+                Your presence is our greatest blessing.
             </p>
-            <div class="welcome-footer">
-              <div class="welcome-signoff">
-                Leadership Team
-                <span>DTAG &amp; SEG CMT | CEEF Pune</span>
-              </div>
-              <span class="status-pill">MILAN 2K26 Official Gala</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Event Highlights -->
-      <section id="highlights" class="reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">What Awaits You</span>
-            <h2 class="gold-text">Evening Highlights</h2>
-            <p>Curated experiences crafted to bring energy, laughter, and elegance to our year-end celebration.</p>
-          </div>
-
-          <div class="highlights-grid">
-            <article class="glass highlight-card">
-              <div class="highlight-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </div>
-              <h3>Fun Activities &amp; Team Engagement</h3>
-              <p>High-energy icebreakers, interactive games, and spirited team challenges designed to spark laughter and friendly rivalry across the floor.</p>
-            </article>
-
-            <article class="glass highlight-card">
-              <div class="highlight-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-              </div>
-              <h3>Live Entertainment</h3>
-              <p>Electrifying live performances, captivating stage acts, and curated beats to keep the celebration alive well into the night.</p>
-            </article>
-
-            <article class="glass highlight-card">
-              <div class="highlight-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              </div>
-              <h3>Memory Wall &amp; Photography</h3>
-              <p>Strike your best gala pose at bespoke photo installations and leave your mark on our signature MILAN 2K26 Memory Wall.</p>
-            </article>
-
-            <article class="glass highlight-card">
-              <div class="highlight-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg>
-              </div>
-              <h3>Gala Dinner</h3>
-              <p>Indulge in an exquisite multi-course culinary spread, gourmet delicacies, and celebratory refreshments crafted for a royal evening.</p>
-            </article>
-
-            <article class="glass highlight-card">
-              <div class="highlight-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-              </div>
-              <h3>Surprise Experiences</h3>
-              <p>Expect the unexpected—exclusive spotlight moments, special giveaways, and unannounced reveals waiting behind the velvet curtain.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Venue & Dress Code Revealed Section -->
-      <section id="venue-dress-code" class="reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">Official Gala Reveals</span>
-            <h2 class="gold-text">Venue &amp; Dress Code</h2>
-            <p>Everything you need to plan your arrival and signature look for MILAN 2K26.</p>
-          </div>
-
-          <div class="two-col-grid">
-            <!-- Venue -->
-            <div class="glass feature-panel">
-              <div>
-                <div class="panel-top">
-                  <h3>Venue</h3>
-                  <span class="status-pill revealed-pill">Revealed</span>
-                </div>
-                <div class="venue-name">Stone House, Wakad</div>
-                <p class="panel-copy">
-                  Join us at <strong>Stone House, Wakad</strong> on Friday, 11 December 2026 from 6:00 PM onwards for an evening of celebration with DTAG &amp; SEG CMT | CEEF Pune.
-                </p>
-              </div>
-              <a
-                href="https://maps.app.goo.gl/Wk79rAsadXHZjeSv9"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="map-btn"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>View on Google Maps</span>
-              </a>
-            </div>
-
-            <!-- Dress Code -->
-            <div class="glass feature-panel">
-              <div>
-                <div class="panel-top">
-                  <h3>Dress Code</h3>
-                  <span class="status-pill revealed-pill">Be Yourself. Dress Your Best.</span>
-                </div>
-                <p class="panel-copy">
-                  There is no fixed dress code for MILAN 2K26. Whether you prefer formal, casual, traditional, ethnic, or party wear, all styles are welcome.
-                </p>
-                <div class="style-tags" aria-label="Accepted Dress Styles">
-                  <span class="style-tag">Formal</span>
-                  <span class="style-tag">Casual</span>
-                  <span class="style-tag">Traditional</span>
-                  <span class="style-tag">Ethnic</span>
-                  <span class="style-tag">Party Wear</span>
-                  <span class="style-tag">All Welcome</span>
-                </div>
-              </div>
-              <div class="bonus-note">
-                We believe everyone shines in their own unique way. Plus, there may be a few surprise recognitions for those who bring extra style, creativity, and confidence to the celebration!
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Games & Activities Section (Fun Awaits Everyone + Hidden Till Last Moment) -->
-      <section id="games-activities" class="reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">Interactive Arena</span>
-            <h2 class="gold-text">Games &amp; Activities</h2>
-            <p>Fun Awaits Everyone!</p>
-          </div>
-
-          <div class="glass games-card">
-            <div class="games-top-banner">
-              <div>
-                <h3>Fun Awaits Everyone!</h3>
-                <p class="panel-copy" style="margin-bottom: 0;">
-                  Get ready for an exciting evening filled with interactive games, team challenges, networking opportunities, entertainment, and plenty of chances to win exciting prizes.
-                </p>
-              </div>
-              <span class="status-pill">Hidden Till Last Moment</span>
-            </div>
-
-            <!-- Locked Suspense Box -->
-            <div class="mystery-games-box" id="mystery-games-box" role="region" aria-label="Hidden Games Lineup">
-              <div class="blurred-games-grid" aria-hidden="true">
-                <div class="blurred-game-pill"></div>
-                <div class="blurred-game-pill"></div>
-                <div class="blurred-game-pill"></div>
-                <div class="blurred-game-pill"></div>
-                <div class="blurred-game-pill"></div>
-                <div class="blurred-game-pill"></div>
-              </div>
-
-              <div class="mystery-center-lock">
-                <div class="lock-badge-circle" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                </div>
-                <div class="mystery-lock-heading">Hidden Till Last Moment</div>
-                <p class="mystery-lock-sub">
-                  Our lineup of interactive games, team challenges, and surprise rewards stays locked under wraps until curtain rise!
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Event Insights & Evening Timeline Section -->
-      <section id="event-insights" class="reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">Event Insights</span>
-            <h2 class="gold-text">Evening Timeline</h2>
-            <p>Your flow for the night from welcome check-in to the final celebration moments.</p>
-          </div>
-
-          <div class="glass timeline-card">
-            <div class="timeline-table-wrap">
-              <table class="timeline-table" aria-label="Evening Timeline">
-                <thead>
-                  <tr>
-                    <th style="width: 120px;">Sequence</th>
-                    <th>Activity</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="seq-badge">1</span></td>
-                    <td class="timeline-activity">Welcome, Registration &amp; Networking</td>
-                  </tr>
-                  <tr>
-                    <td><span class="seq-badge">2</span></td>
-                    <td class="timeline-activity">Games &amp; Interactive Activities</td>
-                  </tr>
-                  <tr>
-                    <td><span class="seq-badge">3</span></td>
-                    <td class="timeline-activity">Group Photos &amp; Fashion Walk</td>
-                  </tr>
-                  <tr>
-                    <td><span class="seq-badge">4</span></td>
-                    <td class="timeline-activity">Dinner &amp; Refreshments</td>
-                  </tr>
-                  <tr>
-                    <td><span class="seq-badge">5</span></td>
-                    <td class="timeline-activity">♫Music, Dance &amp; Open Floor Celebration</td>
-                  </tr>
-                  <tr>
-                    <td><span class="seq-badge">6</span></td>
-                    <td class="timeline-activity">Closing Moments</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Interactive Memory Vault Section -->
-      <section id="memory-vault" class="reveal">
-        <div class="container">
-          <div class="glass vault-card">
-            <div class="vault-icon-ring" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-            </div>
-            <span class="section-kicker">Official Digital Archive</span>
-            <h2 class="gold-text">MILAN 2K26 Memory Vault</h2>
-            <p>
-              Relive the candid laughter, stage highlights, and golden snapshots from our celebration night in one dedicated gallery.
+            <p class="font-editorial text-lg sm:text-xl text-gold-pale max-w-lg mx-auto mb-6 leading-relaxed">
+                We eagerly await your presence and blessings on this auspicious occasion.
             </p>
-            <button id="vault-btn" class="vault-btn" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-              <span>Unlock Memory Vault</span>
-            </button>
-            <div id="vault-message" class="vault-message" aria-live="polite">
-              <div class="vault-message-inner">
-                Available after Milan 2K26.
-              </div>
-            </div>
-          </div>
+
+            <h2 class="font-script text-4xl sm:text-5xl gold-foil mb-1">
+                Akhil &amp; Pooja
+            </h2>
+            <p class="font-editorial text-lg sm:text-xl tracking-wider text-gold-pale">
+                28 January 2027
+            </p>
         </div>
-      </section>
-
-      <!-- Last Year Moments Carousel -->
-      <section id="past-highlights" class="reveal">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-kicker">Throwback Gallery</span>
-            <h2 class="gold-text">Last Year Moments</h2>
-            <p>A look back at the energy, smiles, and unforgettable celebrations that set the stage for MILAN 2K26.</p>
-          </div>
-
-          <div class="glass carousel-shell">
-            <div class="carousel-stage" aria-roledescription="carousel" aria-label="Last Year Moments">
-              <div class="carousel-track" id="carousel-track"></div>
-            </div>
-
-            <div class="carousel-controls">
-              <button type="button" class="carousel-btn" id="prev-slide" aria-label="Previous moment">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-
-              <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Select moment"></div>
-
-              <button type="button" class="carousel-btn" id="next-slide" aria-label="Next moment">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-      <div class="container">
-        <div class="footer-logo gold-text">MILAN 2K26</div>
-        <p>Together We Celebrate • DTAG &amp; SEG CMT | CEEF Pune</p>
-        <p style="margin-top: 6px; font-size: 0.78rem; opacity: 0.8;">
-          11 December 2026 • 6:00 PM •
-          <a href="https://maps.app.goo.gl/Wk79rAsadXHZjeSv9" target="_blank" rel="noopener noreferrer" style="color: var(--gold-1);">Stone House, Wakad</a>
-        </p>
-      </div>
     </footer>
-  </div>
 
-  <script>
-    // 1. Splash Screen Transition
-    const splashScreen = document.getElementById('splash-screen');
-    const mainSite = document.getElementById('main-site');
-    const enterBtn = document.getElementById('enter-site-btn');
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Ceremony Meanings Database (Hindi & English)
+        const CEREMONY_MEANINGS = {
+            'ganesh-sthapna': {
+                title: 'Ganesh Sthapna',
+                time: 'Wednesday, 27 January 2027 • 5:00 PM',
+                hindi: 'भगवान श्री गणेश का आह्वान और स्थापना कर शुभ विवाह उत्सव का विधिवत शुभारंभ करना, ताकि सभी कार्य निर्विघ्न और मंगलमय संपन्न हों।',
+                english: 'Invoking and installing Lord Ganesha—the remover of obstacles—to mark the auspicious beginning of the wedding festivities with peace and good fortune.'
+            },
+            'mandap-muhurat': {
+                title: 'Mandap Muhurat',
+                time: 'Thursday, 28 January 2027 • 9:00 AM',
+                hindi: 'शुभ मुहूर्त में विवाह मंडप की स्थापना और पूजन, जो परिवार की एकता, पवित्रता और मंगलकामना का प्रतीक है।',
+                english: 'Consecrating the sacred wedding canopy (Mandap) at an auspicious hour, symbolizing shelter, family harmony, and divine blessings for the marriage.'
+            },
+            'bhojan-samarambh': {
+                title: 'Bhojan Samarambh',
+                time: 'Thursday, 28 January 2027 • 11:00 AM',
+                hindi: 'सभी परिजनों और अतिथियों का आदर-सत्कार करते हुए सामूहिक पारंपरिक भोजन का आयोजन, जो स्नेह और आतिथ्य की भावना को दर्शाता है।',
+                english: 'A traditional festive meal shared with family and guests, celebrating warmth, togetherness, and heartfelt Indian hospitality.'
+            },
+            'grahshanti': {
+                title: 'Grahshanti',
+                time: 'Thursday, 28 January 2027 • 12:30 PM',
+                hindi: 'वैदिक मंत्रों और हवन के माध्यम से नवदंपति और परिवार के लिए शांति, समृद्धि तथा ग्रहों की अनुकूलता की प्रार्थना करना।',
+                english: 'Sacred Vedic prayers and rituals seeking peace, prosperity, and harmonious blessings for the couple and both families.'
+            },
+            'varghodo': {
+                title: 'Varghodo',
+                time: 'Thursday, 28 January 2027 • 3:15 PM',
+                hindi: 'वर की उत्साहपूर्ण शोभायात्रा, जिसमें पारंपरिक संगीत, नृत्य और उल्लास के साथ विवाह की खुशियां मनाई जाती हैं।',
+                english: 'A joyous celebratory procession of the groom accompanied by music, dance, and festive cheer among family and friends.'
+            },
+            'jan-prasthan': {
+                title: 'Jan Prasthan',
+                time: 'Thursday, 28 January 2027 • 6:30 PM',
+                hindi: 'वर पक्ष (जान) का शुभ आशीर्वाद के साथ विवाह स्थल की ओर प्रस्थान करना।',
+                english: 'The ceremonial departure of the groom’s wedding procession (Jan) from Vanoda towards Ridham Party Plot, Baleviya.'
+            },
+            'hast-melap': {
+                title: 'Hast Melap',
+                time: 'Thursday, 28 January 2027 • 9:30 PM',
+                hindi: 'वर और वधू के हाथों का पावन मिलन, जो जीवनभर साथ निभाने, विश्वास, सम्मान और प्रेम के पवित्र बंधन का प्रतीक है।',
+                english: 'The sacred joining of the bride’s and groom’s hands, symbolizing lifelong companionship, mutual respect, trust, and unity.'
+            }
+        };
 
-    function dismissSplash() {
-      if (splashScreen.classList.contains('hidden-splash')) return;
-      splashScreen.classList.add('hidden-splash');
-      document.body.classList.remove('no-scroll');
-      setTimeout(() => {
-        mainSite.classList.add('visible');
-      }, 250);
-    }
+        function openCeremonyInfo(key) {
+            const data = CEREMONY_MEANINGS[key];
+            if (!data) return;
+            document.getElementById('modal-ceremony-title').textContent = data.title;
+            document.getElementById('modal-ceremony-time').textContent = data.time;
+            document.getElementById('modal-hindi-meaning').textContent = data.hindi;
+            document.getElementById('modal-english-meaning').textContent = data.english;
 
-    enterBtn.addEventListener('click', dismissSplash);
-    setTimeout(dismissSplash, 3800);
-
-    // 2. Live Countdown Timer to 11 December 2026 at 6:00 PM IST (+05:30)
-    const targetDate = new Date('2026-12-11T18:00:00+05:30').getTime();
-    const daysEl = document.getElementById('cd-days');
-    const hoursEl = document.getElementById('cd-hours');
-    const minutesEl = document.getElementById('cd-minutes');
-    const secondsEl = document.getElementById('cd-seconds');
-
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = targetDate - now;
-
-      if (diff <= 0) {
-        daysEl.textContent = '00';
-        hoursEl.textContent = '00';
-        minutesEl.textContent = '00';
-        secondsEl.textContent = '00';
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / 1000 / 60) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      daysEl.textContent = String(days).padStart(2, '0');
-      hoursEl.textContent = String(hours).padStart(2, '0');
-      minutesEl.textContent = String(minutes).padStart(2, '0');
-      secondsEl.textContent = String(seconds).padStart(2, '0');
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // 3. Interactive Memory Vault Button
-    const vaultBtn = document.getElementById('vault-btn');
-    const vaultMsg = document.getElementById('vault-message');
-
-    vaultBtn.addEventListener('click', () => {
-      vaultMsg.classList.toggle('revealed');
-    });
-
-    // 4. Subtle Teaser Glow on Mystery Games Box when clicked
-    const mysteryGamesBox = document.getElementById('mystery-games-box');
-    if (mysteryGamesBox) {
-      mysteryGamesBox.addEventListener('click', () => {
-        mysteryGamesBox.style.borderColor = 'rgba(255, 243, 196, 0.9)';
-        mysteryGamesBox.style.boxShadow = '0 0 32px rgba(212, 175, 55, 0.35)';
-        setTimeout(() => {
-          mysteryGamesBox.style.borderColor = '';
-          mysteryGamesBox.style.boxShadow = '';
-        }, 650);
-      });
-    }
-
-    // 5. Last Year Moments Carousel (30 Images from image/ folder without path or count labels)
-    const track = document.getElementById('carousel-track');
-    const dotsContainer = document.getElementById('carousel-dots');
-    const prevBtn = document.getElementById('prev-slide');
-    const nextBtn = document.getElementById('next-slide');
-    const totalSlides = 30;
-    let currentIndex = 0;
-
-    function handleImageFallback(imgEl) {
-      imgEl.style.display = 'none';
-      const fallback = imgEl.parentElement.querySelector('.slide-fallback');
-      if (fallback) fallback.classList.add('show');
-    }
-
-    for (let i = 1; i <= totalSlides; i++) {
-      const slide = document.createElement('div');
-      slide.className = 'carousel-slide';
-
-      const img = document.createElement('img');
-      img.src = `image/${i}.jpeg`;
-      img.alt = 'Last Year Moments';
-      img.loading = i <= 3 ? 'eager' : 'lazy';
-      img.onerror = function () { handleImageFallback(this); };
-
-      const fallback = document.createElement('div');
-      fallback.className = 'slide-fallback';
-      fallback.innerHTML = `
-        <div class="frame-badge">Last Year Moments</div>
-        <p class="frame-desc">DTAG &amp; SEG CMT | CEEF Pune Celebration Memories</p>
-      `;
-
-      const captionBar = document.createElement('div');
-      captionBar.className = 'carousel-caption-bar';
-      captionBar.innerHTML = `
-        <div>
-          <div class="carousel-caption-title">Last Year Moments</div>
-          <div class="carousel-caption-sub">DTAG &amp; SEG CMT | CEEF Pune</div>
-        </div>
-      `;
-
-      slide.appendChild(img);
-      slide.appendChild(fallback);
-      slide.appendChild(captionBar);
-      track.appendChild(slide);
-
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = `carousel-dot${i === 1 ? ' active' : ''}`;
-      dot.dataset.index = String(i - 1);
-      dot.setAttribute('aria-label', 'Select slide');
-      dot.addEventListener('click', () => goToSlide(i - 1));
-      dotsContainer.appendChild(dot);
-    }
-
-    const dots = Array.from(document.querySelectorAll('.carousel-dot'));
-
-    function goToSlide(index) {
-      currentIndex = (index + totalSlides) % totalSlides;
-      track.style.transform = `translateX(-${currentIndex * 100}%)`;
-      dots.forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === currentIndex);
-      });
-    }
-
-    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
-    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
-
-    // 6. Scroll Reveal Animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
+            const modal = document.getElementById('ceremony-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
-      });
-    }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // 7. Floating Golden Particles Canvas
-    const canvas = document.getElementById('particles-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    class GoldParticle {
-      constructor() {
-        this.reset(true);
-      }
-
-      reset(initial = false) {
-        this.x = Math.random() * canvas.width;
-        this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
-        this.size = Math.random() * 2.2 + 0.6;
-        this.speedY = Math.random() * 0.45 + 0.15;
-        this.speedX = (Math.random() - 0.5) * 0.25;
-        this.alpha = Math.random() * 0.55 + 0.15;
-        this.twinkle = Math.random() * 0.02 + 0.005;
-      }
-
-      update() {
-        this.y -= this.speedY;
-        this.x += this.speedX;
-        this.alpha += Math.sin(Date.now() * this.twinkle) * 0.004;
-
-        if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
-          this.reset(false);
+        function closeCeremonyModal() {
+            const modal = document.getElementById('ceremony-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
-      }
 
-      draw() {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0.08, Math.min(0.8, this.alpha));
-        const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2.2);
-        gradient.addColorStop(0, '#fff3c4');
-        gradient.addColorStop(0.5, '#d4af37');
-        gradient.addColorStop(1, 'transparent');
-        ctx.fillStyle = gradient;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size * 2.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
+        document.getElementById('ceremony-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeCeremonyModal();
+        });
 
-    const particleCount = Math.min(75, Math.floor(window.innerWidth / 18));
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new GoldParticle());
-    }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeCeremonyModal();
+        });
 
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      requestAnimationFrame(animateParticles);
-    }
+        // 2. Ambient Wedding Music (Web Audio API Indian Classical Drone & Melody + Optional Local Audio)
+        const weddingAudioEngine = (function () {
+            let ctx = null;
+            let isPlaying = false;
+            let masterGain = null;
+            let melodyTimer = null;
 
-    animateParticles();
-  </script>
+            // Raga Yaman inspired soft notes (frequencies in Hz)
+            const ragaNotes = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33];
+            let stepIndex = 0;
+
+            function startSynth() {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+
+                if (!ctx) {
+                    ctx = new AudioContextClass();
+                    masterGain = ctx.createGain();
+                    masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+                    masterGain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 1.5);
+                    masterGain.connect(ctx.destination);
+
+                    // Warm Tanpura-like Drone (Sa = D3 146.83Hz & Pa = A3 220Hz)
+                    [146.83, 220.00].forEach(freq => {
+                        const osc = ctx.createOscillator();
+                        const filter = ctx.createBiquadFilter();
+                        const droneGain = ctx.createGain();
+
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(520, ctx.currentTime);
+
+                        droneGain.gain.setValueAtTime(0.22, ctx.currentTime);
+
+                        osc.connect(filter);
+                        filter.connect(droneGain);
+                        droneGain.connect(masterGain);
+                        osc.start();
+                    });
+                } else if (ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+
+                masterGain.gain.cancelScheduledValues(ctx.currentTime);
+                masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.001), ctx.currentTime);
+                masterGain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.8);
+
+                // Gentle plucked/flute-like phrase interval
+                melodyTimer = setInterval(() => {
+                    if (!isPlaying || !ctx || ctx.state !== 'running') return;
+                    const now = ctx.currentTime;
+                    const freq = ragaNotes[stepIndex % ragaNotes.length];
+                    stepIndex++;
+
+                    const noteOsc = ctx.createOscillator();
+                    const noteGain = ctx.createGain();
+                    noteOsc.type = 'sine';
+                    noteOsc.frequency.setValueAtTime(freq, now);
+
+                    noteGain.gain.setValueAtTime(0.0001, now);
+                    noteGain.gain.linearRampToValueAtTime(0.14, now + 0.18);
+                    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+
+                    noteOsc.connect(noteGain);
+                    noteGain.connect(masterGain);
+                    noteOsc.start(now);
+                    noteOsc.stop(now + 2.0);
+                }, 1450);
+            }
+
+            function stopSynth() {
+                if (melodyTimer) {
+                    clearInterval(melodyTimer);
+                    melodyTimer = null;
+                }
+                if (ctx && masterGain) {
+                    masterGain.gain.cancelScheduledValues(ctx.currentTime);
+                    masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.001), ctx.currentTime);
+                    masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
+                }
+            }
+
+            function setPlaying(shouldPlay) {
+                isPlaying = shouldPlay;
+                const btn = document.getElementById('music-toggle-btn');
+                const label = document.getElementById('music-status-label');
+                const localAudio = document.getElementById('local-wedding-audio');
+
+                if (shouldPlay) {
+                    if (localAudio && localAudio.readyState >= 2) {
+                        localAudio.play().catch(() => {});
+                    }
+                    startSynth();
+                    btn.classList.remove('music-paused');
+                    label.textContent = 'Music On';
+                } else {
+                    if (localAudio) localAudio.pause();
+                    stopSynth();
+                    btn.classList.add('music-paused');
+                    label.textContent = 'Play Music';
+                }
+            }
+
+            return {
+                toggle: () => setPlaying(!isPlaying),
+                playIfRequested: (enable) => {
+                    if (enable) setPlaying(true);
+                },
+                isPlaying: () => isPlaying
+            };
+        })();
+
+        function toggleWeddingMusic() {
+            weddingAudioEngine.toggle();
+        }
+
+        // 3. Preloader Entrance (Auto-drops onto page & starts/unlocks music smoothly)
+        let entered = false;
+        function enterInvitation(withMusic) {
+            if (entered) return;
+            entered = true;
+            if (withMusic) {
+                weddingAudioEngine.playIfRequested(true);
+            }
+
+            const loader = document.getElementById('royal-preloader');
+            if (loader) {
+                loader.style.opacity = '0';
+                loader.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 950);
+            }
+        }
+
+        function unlockMusicOnFirstGesture() {
+            if (!weddingAudioEngine.isPlaying()) {
+                weddingAudioEngine.playIfRequested(true);
+            }
+            window.removeEventListener('pointerdown', unlockMusicOnFirstGesture);
+            window.removeEventListener('keydown', unlockMusicOnFirstGesture);
+            window.removeEventListener('scroll', unlockMusicOnFirstGesture);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Attempt immediate autoplay on load
+            weddingAudioEngine.playIfRequested(true);
+
+            // If browser blocked autoplay before gesture, start seamlessly on first interaction
+            window.addEventListener('pointerdown', unlockMusicOnFirstGesture, { passive: true });
+            window.addEventListener('keydown', unlockMusicOnFirstGesture, { passive: true });
+            window.addEventListener('scroll', unlockMusicOnFirstGesture, { passive: true });
+
+            // Automatically drop onto invitation page after opening animation
+            setTimeout(() => enterInvitation(false), 3900);
+        });
+
+        // 4. Portrait / Photo Frame Fallback
+        function handleImageFallback(imgEl, srcPath, label) {
+            if (!imgEl || imgEl.dataset.fallbackDone) return;
+            imgEl.dataset.fallbackDone = 'true';
+            imgEl.style.display = 'none';
+
+            const box = document.createElement('div');
+            box.className = 'w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-ivory-warm to-[#ECE0C9] text-ink border border-dashed border-gold/75';
+            box.innerHTML = `
+                <div class="w-11 h-11 rounded-full border border-gold/70 bg-ivory-card flex items-center justify-center text-crimson mb-2.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <span class="font-editorial text-lg font-bold text-crimson">${label}</span>
+                <span class="mt-1 px-2.5 py-0.5 rounded bg-ivory-card border border-gold/45 font-mono text-[11px] text-gold-dark">${srcPath}</span>
+            `;
+            imgEl.parentElement.appendChild(box);
+        }
+
+        // 5. Scroll Progress & Editorial Reveal
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(Math.max(window.scrollY / docHeight, 0), 1) : 0;
+            document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+        }, { passive: true });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.editorial-reveal').forEach(el => observer.observe(el));
+        });
+
+        // 6. Live Countdown to Thursday, 28 January 2027
+        (function startCountdown() {
+            const target = new Date('2027-01-28T09:00:00+05:30').getTime();
+            const dEl = document.getElementById('cd-days');
+            const hEl = document.getElementById('cd-hours');
+            const mEl = document.getElementById('cd-minutes');
+            const sEl = document.getElementById('cd-seconds');
+
+            function tick() {
+                const diff = target - Date.now();
+                if (diff <= 0) {
+                    dEl.textContent = '00';
+                    hEl.textContent = '00';
+                    mEl.textContent = '00';
+                    sEl.textContent = '00';
+                    return;
+                }
+                dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+                mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        })();
+
+        // 7. Floating Golden Particles
+        (function initParticles() {
+            const canvas = document.getElementById('shimmer-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h, dots;
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+
+            function buildDots() {
+                const total = window.innerWidth < 640 ? 20 : 38;
+                dots = Array.from({ length: total }, () => ({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2 + 0.8,
+                    vy: Math.random() * 0.4 + 0.15,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    a: Math.random() * 0.5 + 0.2,
+                    p: Math.random() * Math.PI * 2
+                }));
+            }
+
+            function render() {
+                ctx.clearRect(0, 0, w, h);
+                dots.forEach(d => {
+                    d.y += d.vy;
+                    d.x += d.vx + Math.sin(d.p) * 0.15;
+                    d.p += 0.015;
+                    if (d.y > h + 10) { d.y = -10; d.x = Math.random() * w; }
+                    if (d.x > w + 10) d.x = -10;
+                    if (d.x < -10) d.x = w + 10;
+
+                    const alpha = d.a * (0.65 + 0.35 * Math.sin(d.p * 2));
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(212, 175, 55, ${alpha.toFixed(3)})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(render);
+            }
+
+            resize();
+            buildDots();
+            window.addEventListener('resize', () => { resize(); buildDots(); });
+            render();
+        })();
+
+        // 8. Toast & Copy Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        function copyAddress(addr) {
+            const ta = document.createElement('textarea');
+            ta.value = addr;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Address copied');
+            } catch (e) {
+                showToast('Unable to copy');
+            }
+            document.body.removeChild(ta);
+        }
+    </script>
 </body>
 </html>
